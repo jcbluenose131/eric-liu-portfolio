@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3A8A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='bold' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Eric Liu — Cross-Plant Operations Digitalization &amp; AI Automation Portfolio</title>
+  <style>/* Matrix Systems Portfolio — Swiss Industrial Executive Design System */
+:root {
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-frame: #0B1120;
+  --bg-frame-bar: #111827;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --accent-navy: #1E3A8A;
+  --accent-cobalt: #2563EB;
+  --accent-teal: #0F766E;
+  --accent-amber: #B45309;
+  --accent-rose: #BE123C;
+  --border-light: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', 'PingFang TC', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@page {
+  size: 1440px 810px;
+  margin: 0;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: #090D16;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== PRINT / PDF MODE ==================== */
+body.print-mode {
+  background: #FFFFFF;
+  width: 1440px;
+  margin: 0 auto;
+}
+
+.slide {
+  width: 1440px;
+  height: 810px;
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 42px 20px 42px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.slide.slide-cover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    width: 1440px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .slide {
+    border-bottom: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* ==================== INTERACTIVE THEATER SHELL ==================== */
+body.interactive-mode {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 0%, #162033 0%, #090D16 70%);
+}
+
+body.interactive-mode.grid-view {
+  overflow-y: auto;
+  height: auto;
+  display: block;
+  padding: 72px 32px 48px 32px;
+}
+
+.deck-stage {
+  position: relative;
+  width: 1440px;
+  height: 810px;
+  transform-origin: center center;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.interactive-mode:not(.grid-view) .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  border-bottom: none;
+}
+
+body.interactive-mode:not(.grid-view) .slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+body.interactive-mode.grid-view .deck-stage {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  margin: 0 auto;
+  transform: none !important;
+  box-shadow: none;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+body.interactive-mode.grid-view .slide {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+body.interactive-mode.grid-view .slide * {
+  pointer-events: none;
+}
+
+/* HUD Navigation */
+.hud-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+  font-size: 12px;
+}
+
+@supports not (backdrop-filter: blur(8px)) {
+  .hud-bar, .drawer-panel, .modal-backdrop {
+    background: rgba(15, 23, 42, 0.97) !important;
+  }
+}
+
+.hud-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+  border-color: #3B82F6;
+}
+
+.hud-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #93C5FD;
+  min-width: 58px;
+  text-align: center;
+}
+
+/* Slide Directory Drawer */
+.drawer-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 68px;
+  width: 340px;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 16px;
+  color: #F8FAFC;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.drawer-panel.open {
+  display: flex;
+}
+
+.drawer-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #E2E8F0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.drawer-item.active, .drawer-item:hover {
+  background: rgba(37, 99, 235, 0.25);
+  border-color: #3B82F6;
+}
+
+.drawer-num {
+  font-family: var(--font-mono);
+  color: #93C5FD;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Lightbox */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(2, 6, 23, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.lightbox-modal.open {
+  display: flex;
+}
+
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 82vh;
+  object-fit: contain;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #0B1120;
+}
+
+.lightbox-caption {
+  margin-top: 12px;
+  color: #CBD5E1;
+  font-size: 13px;
+  font-family: var(--font-mono);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ==================== SLIDE HEADER & FOOTER ==================== */
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.page-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--accent-navy);
+  padding: 2px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+
+.category-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-navy);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.slide-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.slide-subtitle {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+
+.header-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.pill-navy {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1E3A8A;
+}
+
+.pill-teal {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+  color: #0F766E;
+}
+
+.pill-amber {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #B45309;
+}
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slide-footer {
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* ==================== LAYOUT PRIMITIVES ==================== */
+.grid-2 {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.grid-58-42 { grid-template-columns: 58fr 42fr; }
+.grid-60-40 { grid-template-columns: 60fr 40fr; }
+.grid-56-44 { grid-template-columns: 56fr 44fr; }
+.grid-55-45 { grid-template-columns: 55fr 45fr; }
+.grid-50-50 { grid-template-columns: 1fr 1fr; }
+.grid-45-55 { grid-template-columns: 45fr 55fr; }
+.grid-42-58 { grid-template-columns: 42fr 58fr; }
+
+.col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-tight {
+  padding: 9px 12px;
+  gap: 4px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-navy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.svg-box {
+  background: #FFFFFF;
+  background-image: radial-gradient(#CBD5E1 0.8px, transparent 0.8px);
+  background-size: 18px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.svg-box svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Device UI Screenshot Frame */
+.ui-frame {
+  background: var(--bg-frame);
+  border: 1px solid #1E293B;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ui-frame-bar {
+  min-height: 24px;
+  background: var(--bg-frame-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ui-frame-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #CBD5E1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #10B981;
+  display: inline-block;
+}
+
+.status-dot-blue { background: #3B82F6; }
+.status-dot-amber { background: #F59E0B; }
+
+.ui-frame-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #94A3B8;
+}
+
+.ui-frame-img-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #070B14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ui-frame-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+body.interactive-mode .ui-frame-img-wrap img[data-zoomable="true"] {
+  cursor: zoom-in;
+}
+
+/* Typography helpers */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 11.8px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent-navy);
+}
+
+.bullet-list strong {
+  color: var(--ink-primary);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-navy);
+  border-radius: 5px;
+  padding: 10px 12px;
+}
+
+.kpi-card.teal { border-top-color: var(--accent-teal); }
+.kpi-card.cobalt { border-top-color: var(--accent-cobalt); }
+.kpi-card.slate { border-top-color: var(--ink-primary); }
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.kpi-sub {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Tables */
+.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.compact-table th {
+  text-align: left;
+  padding: 5px 8px;
+  background: #F1F5F9;
+  color: var(--ink-primary);
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.compact-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--ink-secondary);
+  vertical-align: top;
+  line-height: 1.32;
+}
+
+.compact-table td.mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-navy);
+  white-space: nowrap;
+}
+
+/* P01 Cover specifics */
+.cover-hero {
+  display: grid;
+  grid-template-columns: 52fr 48fr;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.cover-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-navy);
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+  padding: 4px 10px;
+  border-radius: 3px;
+  width: fit-content;
+}
+
+.cover-title {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin-top: 10px;
+}
+
+.cover-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin-top: 8px;
+}
+
+.cover-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pillar-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-navy);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.pillar-box h4 {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 3px;
+}
+
+.pillar-box p {
+  font-size: 10.5px;
+  line-height: 1.38;
+  color: var(--ink-muted);
+}
+
+.cover-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.qr-svg-box {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+  padding: 2px;
+  background: #FFFFFF;
+}
+
+.qr-svg-box svg, .qr-svg-box img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* Before / After Interactive Slider (P07) */
+.ba-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070B14;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ba-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ba-after-clip {
+  clip-path: inset(0 0 0 50%);
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #FFFFFF;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 6;
+}
+
+.ba-badge-left, .ba-badge-right {
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ba-badge-left { left: 8px; }
+.ba-badge-right { right: 8px; }
+
+/* P06 PoC Scheduler Widget */
+.poc-shell {
+  background: #0B1120;
+  color: #E2E8F0;
+  border: 1px solid #1E293B;
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+.poc-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 7px;
+  gap: 8px;
+}
+
+.poc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.poc-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #CBD5E1;
+  cursor: pointer;
+}
+
+.poc-chip.active {
+  background: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.poc-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.poc-metric-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+
+.poc-metric-num {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.poc-metric-lbl {
+  font-size: 10px;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+.poc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.poc-bar-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 78px;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+}
+
+.poc-bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.poc-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563EB 0%, #0D9488 100%);
+  transition: width 0.25s ease;
+}
+
+.poc-strata-note {
+  background: rgba(15, 118, 110, 0.16);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 10.8px;
+  line-height: 1.4;
+  color: #CCFBF1;
+}
+
+.poc-schema-box {
+  background: #0F172A;
+  border: 1px solid #3B82F6;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #DBEAFE;
+  line-height: 1.45;
+  display: none;
+}
+
+.poc-schema-box.open {
+  display: block;
+}
+
+.poc-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.poc-print-table th {
+  text-align: left;
+  padding: 5px 8px;
+  background: rgba(30, 58, 138, 0.45);
+  color: #93C5FD;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.poc-print-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+  line-height: 1.35;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block !important;
+  }
+  .poc-schema-box {
+    display: block !important;
+  }
+}
+
+code.inline-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: #EEF2FF;
+  color: #1E3A8A;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* Interactive filter buttons on slides (P09, P10, P12) */
+.tab-pill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tab-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.tab-pill.active {
+  background: var(--accent-navy);
+  color: #FFFFFF;
+  border-color: var(--accent-navy);
+}
+
+.quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.copy-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0F766E;
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  z-index: 120;
+  display: none;
+}
+
+/* Gate 3 Showreel Theater Modal & Micro-Demo Toggle */
+.showreel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(2, 6, 23, 0.94);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.showreel-modal.open {
+  display: flex;
+}
+
+.showreel-box {
+  width: min(92vw, 1280px);
+  background: #0B1120;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.showreel-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #111827;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.showreel-video {
+  width: 100%;
+  max-height: 76vh;
+  display: block;
+  background: #000000;
+}
+
+.play-reel-btn {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid #2563EB;
+  background: #1E3A8A;
+  color: #FFFFFF;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.play-reel-btn:hover {
+  background: #2563EB;
+}
+
+.micro-toggle-btn {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  background: rgba(15, 118, 110, 0.35);
+  color: #5EEAD4;
+  cursor: pointer;
+}
+
+.micro-toggle-btn.active {
+  background: #2563EB;
+  border-color: #93C5FD;
+  color: #FFFFFF;
+}
+
+.ui-micro-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+  background: #070B14;
+}
+</style>
+</head>
+<body class="interactive-mode">
+  <main class="deck-stage" id="deck-stage">
+    
+    <section class="slide slide-cover active" data-slide="1">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0;">
+        <div class="cover-brand-mark">ERIC LIU • OPERATIONS &amp; AUTOMATION</div>
+        <div class="header-badges"><span class="pill pill-navy">LOCAL AI</span><span class="pill pill-teal">SYSTEMS &amp; PROTOTYPES</span><span class="pill pill">EDITION 2026.12</span></div>
+      </div>
+
+      <div class="cover-hero">
+        <div class="col-stack" style="justify-content:space-between;">
+          <div>
+            <h1 class="cover-title" style="font-size:31px;">Eric Liu<br/>Cross-Plant Ops Digitalization & AI Automation</h1>
+            <p class="cover-desc">Transitioned from financial analytics into smart manufacturing ops, integrating ERP and equipment APIs to cut cross-plant SQL queries from 45 to 18 min. This portfolio demonstrates reproducible pipelines across shift rules, Excel/BI models, and programmatic video.</p>
+            <div class="kpi-strip" style="grid-template-columns:1fr 1fr; margin-top:11px;">
+              <div class="kpi-card navy">
+              <div class="kpi-val">45 → 18 min</div>
+              <div class="kpi-label">Cross-Plant Ops BI / Proven</div>
+              <div class="kpi-sub">SQL tuning saving 27 min per run</div>
+            </div><div class="kpi-card cobalt">
+              <div class="kpi-val">1,040 Slots</div>
+              <div class="kpi-label">Shift Simulation / Prototype</div>
+              <div class="kpi-sub">Validates rest rules, certs &amp; gaps</div>
+            </div><div class="kpi-card teal">
+              <div class="kpi-val">Excel × BI</div>
+              <div class="kpi-label">Report Automation / Data Model</div>
+              <div class="kpi-sub">Preserves layouts, unifies KPIs</div>
+            </div><div class="kpi-card slate">
+              <div class="kpi-val">32 Modules</div>
+              <div class="kpi-label">On-Premise Stack / Matrix</div>
+              <div class="kpi-sub">Local AI, voice, vision &amp; video</div>
+            </div>
+            </div>
+            <div class="cover-pillars">
+              <div class="pillar-box">
+              <h4>P.06 Shifts &amp; BI</h4>
+              <p>Which night shifts lack L3-certified coverage?</p>
+            </div><div class="pillar-box">
+              <h4>P.07–08 Video Eng</h4>
+              <p>How one spec compiles into slides and 1080p video?</p>
+            </div><div class="pillar-box">
+              <h4>P.02–03 Compute</h4>
+              <p>How dual GPUs share workloads with zero OOM?</p>
+            </div>
+            </div>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-svg-box"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAACE0lEQVR42u2cQVKFQAxEU/4DcCSuzpE4AFUImWQS/C7UndWPBQVoNs6rTKeT0c7fX5sRRBBBBBFEEEEEZZDF9bq/2PVtv273k617vI5r9aAP+8NF0P8ICiJ8pc/9NVE5bhheFypLPLXfgwgFInbLhd8zM2wWr46KZxCIUCTC13yJRJGAQIQuEVsu/JAVgQVEyOqItmG4xoytAx2hRsSsNcYO8Xaj1hAj4lGPBgcuJq5a45uSlb+ewq5xjB3Cy82wIjx5+Ot9gwhBIhYvM47YHGbV8VVvQITArjFgGK/H/NbzRigKiFDREV5hLG/OhOuIdC/JEWJEVK3RYLBMFG07gQgJhyrcqPHNV7/2CqutAyJk/IhvXIiz54jxRK0h5VmOzOCrn3Zl0xHrCRFSDtVbXVH1B0SI7hphRE2NGcVFKIpmU0GESq0xmlzlT5aVbXNwAiK0+hqZD85mYaZXNeaqIEKo+kz1kPKy1OZak3YQIaQss67IyduaipgjuRChoyyz4xljM+Vst34ofQ2lTteTjTmLnQb2iUMl2A0vszqVZchLq/EpiJCboQoi9ldrjqefTe9Tcc7y4V4GAtXuIkcIzmLbnJ2JBujEghkq1fMa89zno/HVZnAhQomIEpDdoXr8ACLEcsRzJr8d8UJZKp8Nz7HL1una2DU0z3RZMyCmH4FDJXymi//HQhBBBBFEEEEE/TDoEyzAID/dgAksAAAAAElFTkSuQmCC" alt="QR Code" style="width:100%;height:100%;display:block;image-rendering:pixelated;"/></div>
+            <div style="flex:1;">
+              <div class="card-label">INTERACTIVE COMPANION &amp; 50S SHOWREEL</div>
+              <div style="font-size:12px; font-weight:700; color:#0F172A; margin-top:2px;">Scan QR or click to launch the interactive deck &amp; 50s Showreel (landscape recommended)</div>
+              <div style="font-family:var(--font-mono); font-size:10px; margin-top:3px;"><a href="https://jcbluenose131.github.io/eric-liu-portfolio/en.html" target="_blank" rel="noopener noreferrer" style="color:#1E3A8A; font-weight:700; text-decoration:none;">https://jcbluenose131.github.io/eric-liu-portfolio/en.html</a></div>
+            </div>
+            <button type="button" class="play-reel-btn no-print" data-open-showreel="true">▶ Play 50s Showreel</button>
+          </div>
+        </div>
+
+        <div class="cover-mosaic">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Strata 125B Dual-GPU Hub</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">:18905 // RTX 5070+3080</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_01_strata_console.jpg" alt="Strata 125B Dual-GPU Hub" data-zoomable="true" data-caption="Strata 125B Dual-GPU Hub" style=""/>
+        
+      </div>
+    </div>
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>3-Layer Liquidity Phi_liq</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">08_finance // Live UI</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_03b_finance_liquidity_ui.jpg" alt="3-Layer Liquidity Phi_liq" data-zoomable="true" data-caption="3-Layer Liquidity Phi_liq" style=""/>
+        
+      </div>
+    </div>
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-amber"></span><span>Matrix Creative Studio</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">:8190 // 11 YAML Flows</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_05_creative_studio.jpg" alt="Matrix Creative Studio" data-zoomable="true" data-caption="Matrix Creative Studio" style=""/>
+        
+      </div>
+    </div>
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Edge 3D Privacy Engine</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">27_vision // Zero-Egress</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_06_vision_sanitized.jpg" alt="Edge 3D Privacy Engine" data-zoomable="true" data-caption="Edge 3D Privacy Engine" style=""/>
+        
+      </div>
+    </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>PORTFOLIO OVERVIEW // PAGE 01 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="2">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">02 / 12</span>
+          <span class="category-tag">SYSTEM TOPOLOGY &amp; GOVERNANCE</span>
+        </div>
+        <h1 class="slide-title">Platform Topology: 4-Layer Air-Gapped Stack × SQLite 19-Table Control Loop</h1>
+        <p class="slide-subtitle">On-Demand Entry → SQLite 19-Table ACID Task State Machine &amp; 10-Zone WAL DR → 32-Module Matrix → Dual-GPU Compute Base</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">SQLITE 19 TABLES ACID</span><span class="pill pill-teal">0-VRAM MEMORY ISOLATION</span><span class="pill pill">SYNC GATE: 0 FAIL</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-56-44">
+          <div class="col-stack">
+            <div class="svg-box" style="flex:1;"><svg viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-Layer Enterprise Platform Topology">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="14" width="608" height="68" rx="4" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <text x="28" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#1E3A8A">LAYER 01 // ON-DEMAND ENTRY &amp; ORCHESTRATION SURFACE</text>
+  <rect x="28" y="42" width="136" height="30" rx="3" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="96" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">FastAPI Zero-Idle UI</text>
+  <rect x="176" y="42" width="136" height="30" rx="3" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="244" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">FastMCP Agent Bus</text>
+  <rect x="324" y="42" width="136" height="30" rx="3" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="392" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">WSL2 / Cron Pipelines</text>
+  <rect x="472" y="42" width="140" height="30" rx="3" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="542" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F172A">Voice Hotkey &amp; Tray</text>
+
+  <line x1="320" y1="82" x2="320" y2="104" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+
+  <rect x="16" y="106" width="608" height="86" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="28" y="126" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0F172A">LAYER 02 // SQLITE 19-TABLE ACID TASK GOVERNANCE &amp; 10-ZONE WAL DR</text>
+  <rect x="28" y="136" width="184" height="44" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="120" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Atomic Claim Lease Lock</text>
+  <text x="120" y="170" text-anchor="middle" font-size="9.2" fill="#475569">Watchdog Recovery + Retry Cap</text>
+
+  <rect x="226" y="136" width="184" height="44" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="318" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Anti-Drift Sync Gate</text>
+  <text x="318" y="170" text-anchor="middle" font-size="9.2" fill="#475569">check_ecosystem_sync 0 FAIL</text>
+
+  <rect x="424" y="136" width="188" height="44" rx="3" fill="#F0FDFA" stroke="#0F766E" stroke-width="1"/>
+  <text x="518" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">10-Zone .tar.zst WAL</text>
+  <text x="518" y="170" text-anchor="middle" font-size="9.2" fill="#0F766E">Periodic DR Restore Drills</text>
+
+  <line x1="320" y1="192" x2="320" y2="214" stroke="#1E3A8A" stroke-width="1.4" marker-end="url(#arr-navy)"/>
+
+  <rect x="16" y="216" width="608" height="98" rx="4" fill="#F8FAFC" stroke="#334155" stroke-width="1.2"/>
+  <text x="28" y="236" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#334155">LAYER 03 // 32-MODULE AIR-GAPPED DOMAIN CAPABILITY MATRIX</text>
+
+  <rect x="28" y="246" width="140" height="56" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="98" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">Quant &amp; Finance</text>
+  <text x="98" y="280" text-anchor="middle" font-size="9.2" fill="#475569">08_finance / Phi_liq</text>
+  <text x="98" y="294" text-anchor="middle" font-size="9.2" fill="#475569">XML Office / 20_ledger</text>
+
+  <rect x="176" y="246" width="140" height="56" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="246" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">Visual &amp; Video Eng</text>
+  <text x="246" y="280" text-anchor="middle" font-size="9.2" fill="#475569">02_video / 11_image</text>
+  <text x="246" y="294" text-anchor="middle" font-size="9.2" fill="#475569">Studio :8190 / r105</text>
+
+  <rect x="324" y="246" width="140" height="56" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="394" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">Edge Vision &amp; Voice</text>
+  <text x="394" y="280" text-anchor="middle" font-size="9.2" fill="#475569">27_vision /dev/shm</text>
+  <text x="394" y="294" text-anchor="middle" font-size="9.2" fill="#475569">30_voice / 07_meetily</text>
+
+  <rect x="472" y="246" width="140" height="56" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="542" y="264" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">Legal, Intel &amp; Ops</text>
+  <text x="542" y="280" text-anchor="middle" font-size="9.2" fill="#475569">05_legal 6-Stage</text>
+  <text x="542" y="294" text-anchor="middle" font-size="9.2" fill="#475569">01_morning / 26_media</text>
+
+  <line x1="320" y1="314" x2="320" y2="336" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arr-teal)"/>
+
+  <rect x="16" y="338" width="608" height="78" rx="4" fill="#0F172A" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="28" y="358" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#93C5FD">LAYER 04 // STRATA 125B MoE LOCAL INFERENCE &amp; DUAL-GPU VRAM ARBITER</text>
+  <rect x="28" y="368" width="190" height="36" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="123" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#F8FAFC">RTX 5070 (12GB) + RTX 3080 (10GB)</text>
+  <text x="123" y="398" text-anchor="middle" font-size="8.8" fill="#94A3B8">Win32 Named Mutex Yielding</text>
+
+  <rect x="228" y="368" width="190" height="36" rx="3" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="323" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#F8FAFC">3-Protocol Gateway :8099/:18900</text>
+  <text x="323" y="398" text-anchor="middle" font-size="8.8" fill="#94A3B8">OpenAI / Anthropic / Gemini</text>
+
+  <rect x="428" y="368" width="184" height="36" rx="3" fill="#1E293B" stroke="#0F766E" stroke-width="1"/>
+  <text x="520" y="384" text-anchor="middle" font-size="10" font-weight="700" fill="#5EEAD4">CPU-Only 0-VRAM Memory Hub</text>
+  <text x="520" y="398" text-anchor="middle" font-size="8.8" fill="#94A3B8">SQLite + Vectors Zero Contention</text>
+</svg></div>
+            <div class="card card-tight">
+              <div class="card-title"><span>Governance &amp; Long-Term Reliability</span><span class="card-label">PRODUCTION HARDENING</span></div>
+              <ul class="bullet-list"><li><strong>Single Source of Truth</strong>: SQLite atomic Claim Lease locks paired with watchdog timeout self-healing eliminate multi-agent scheduling collisions.</li><li><strong>Dual-Track Anti-Drift Gate</strong>: Module updates must pass cross-platform dependency checks and live functional smoke tests (0 FAIL receipt) before closure.</li></ul>
+            </div>
+          </div>
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:1.15;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>Automated Daily Global Intelligence Radar (01_morning-intel)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Cron → Strata → HTML</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_11_morning_intel_radar.jpg" alt="Automated Daily Global Intelligence Radar (01_morning-intel)" data-zoomable="true" data-caption="Automated Daily Global Intelligence Radar (01_morning-intel)" style=""/>
+        
+      </div>
+    </div>
+            <div class="card card-tight" style="flex:0.85;">
+              <div class="card-title"><span>Capability Chapters &amp; Quantified Evidence</span><span class="card-label">CAPABILITY INDEX</span></div>
+              <table class="compact-table">
+                <thead><tr><th>Page</th><th>Domain</th><th>Implemented System / Evidence</th><th>Key Metric</th></tr></thead>
+                <tbody><tr><td class="mono">P03</td><td><strong>On-Premise Compute</strong></td><td>Strata 125B MoE × Dual-GPU Named Mutex Arbitration</td><td class="mono" style="color:#0F766E;">0 OOM / 37°C Steady</td></tr><tr><td class="mono">P04</td><td><strong>Voice Hub</strong></td><td>30_voice-input v2.0 Trilingual Low-Latency System</td><td class="mono" style="color:#0F766E;">266.1 ms / 7d 998.8 ms</td></tr><tr><td class="mono">P05</td><td><strong>Quant &amp; Finance</strong></td><td>27-Analyst NVDA Quant + Phi_liq Telemetry + AST Ledger</td><td class="mono" style="color:#0F766E;">XML Preserved / 1.5s Free</td></tr><tr><td class="mono">P06</td><td><strong>Shifts × ERP Proven</strong></td><td>1,040-Slot Shift Simulation + 9-Plant ERP/Equipment API</td><td class="mono" style="color:#0F766E;">SQL -60% / Cloud -25%</td></tr><tr><td class="mono">P07-08</td><td><strong>Visual &amp; Video Eng</strong></td><td>Studio YAML Plugin Hub + Web-to-Video Direct Pipe</td><td class="mono" style="color:#0F766E;">Turnaround -90%</td></tr><tr><td class="mono">P09-12</td><td><strong>Vision, Legal &amp; OSS</strong></td><td>27_vision Zero-Egress 3D Pose + 05_legal / r105-revive</td><td class="mono" style="color:#0F766E;">73 passed CI / 10-Zone DR</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>ARCHITECTURE &amp; CAPABILITY MAP // PAGE 02 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="3">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">03 / 12</span>
+          <span class="category-tag">ON-PREMISE COMPUTE &amp; GPU ARBITRATION</span>
+        </div>
+        <h1 class="slide-title">Local Compute Base: Strata 125B MoE Gateway × Dual-GPU VRAM Arbiter</h1>
+        <p class="slide-subtitle">Orchestrating multimodal inference on dual consumer GPUs via cross-process Win32 Named Mutex locks and 2-stage thermal protection</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">RTX 5070 12G + 3080 10G</span><span class="pill pill-teal">WIN32 NAMED MUTEX</span><span class="pill pill-amber">74°C / 79°C GUARD</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-58-42">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Matrix Local Compute &amp; Model Console (:18905)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="micro-toggle-btn no-print" data-micro-toggle="p03">Play 6s Motion</button>
+          <span class="ui-frame-tag">Strata 125B MoE / Qwen4 35B / Ollama</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img id="micro-img-p03" src="assets/ui_01_strata_console.jpg" alt="Matrix Local Compute &amp; Model Console (:18905)" data-zoomable="true" data-caption="Matrix Local Compute &amp; Model Console (:18905)" style=""/>
+        <video id="micro-vid-p03" class="ui-micro-video no-print" muted loop playsinline preload="none" data-src="assets/showreel/micro_01_strata_arbiter.mp4"></video>
+      </div>
+    </div>
+          <div class="col-stack">
+            <div class="svg-box" style="flex:1.1;"><svg viewBox="0 0 520 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual GPU Win32 Named Mutex Sequence">
+  <defs>
+    <marker id="seq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="seq-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect x="14" y="10" width="112" height="28" rx="3" fill="#0F172A"/>
+  <text x="70" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Image / Vision Job</text>
+
+  <rect x="146" y="10" width="112" height="28" rx="3" fill="#1E3A8A"/>
+  <text x="202" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Win32 Named Mutex</text>
+
+  <rect x="278" y="10" width="112" height="28" rx="3" fill="#0F766E"/>
+  <text x="334" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">Strata 125B :8099</text>
+
+  <rect x="406" y="10" width="100" height="28" rx="3" fill="#334155"/>
+  <text x="456" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">GPU0 / GPU1 Probe</text>
+
+  <line x1="70" y1="38" x2="70" y2="255" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1"/>
+  <line x1="202" y1="38" x2="202" y2="255" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1"/>
+  <line x1="334" y1="38" x2="334" y2="255" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1"/>
+  <line x1="456" y1="38" x2="456" y2="255" stroke="#CBD5E1" stroke-dasharray="4 3" stroke-width="1"/>
+
+  <line x1="70" y1="64" x2="196" y2="64" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#seq-arr)"/>
+  <text x="133" y="58" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0F172A">1. Request GPU1 Exclusive Lock</text>
+
+  <line x1="202" y1="96" x2="328" y2="96" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#seq-arr)"/>
+  <text x="265" y="90" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0F172A">2. Broadcast Yield / Evict VRAM</text>
+
+  <line x1="334" y1="128" x2="450" y2="128" stroke="#0F766E" stroke-width="1.3" marker-end="url(#seq-ret)"/>
+  <text x="392" y="122" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0F766E">3. Verify 0 MiB Leak &amp; &lt;74°C</text>
+
+  <line x1="196" y1="160" x2="76" y2="160" stroke="#0F766E" stroke-width="1.3" marker-end="url(#seq-ret)"/>
+  <text x="136" y="154" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0F766E">4. Grant Mutex (0 OOM)</text>
+
+  <rect x="24" y="180" width="472" height="32" rx="3" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+  <text x="260" y="200" text-anchor="middle" font-size="9.4" font-weight="700" fill="#B45309">2-Stage Thermal Guard: 74°C Queue Throttle --&gt; 79°C Hard Evict (Steady 37°C-68°C)</text>
+
+  <line x1="70" y1="234" x2="328" y2="234" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#seq-arr)"/>
+  <text x="199" y="228" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0F172A">5. Release Mutex on Exit --&gt; Strata / Voice 0ms Resume</text>
+</svg></div>
+            <div class="card" style="flex:0.9;">
+              <div class="card-title"><span>Key Engineering Decisions &amp; Verified Telemetry</span><span class="card-label">ZERO-OOM ARBITRATION</span></div>
+              <ul class="bullet-list"><li><strong>3-Protocol Offline Gateway (:8099 / :18900)</strong>: Translates OpenAI, Anthropic, and Gemini APIs locally so all 32 modules hot-swap model slots with zero code changes.</li><li><strong>Win32 Named Mutex GPU Yielding</strong>: Before image/vision workloads lock GPU1, an automatic yield broadcast flushes LLM VRAM cleanly, eliminating OOM crashes.</li><li><strong>CPU-Only 0-VRAM Memory Hub</strong>: Shared semantic vector recall runs purely on CPU (<code class="inline-code">0 MiB VRAM</code>), physically isolated from heavy GPU inference.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>STRATA 125B &amp; DUAL-GPU ARBITER // PAGE 03 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="4">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">04 / 12</span>
+          <span class="category-tag">TRILINGUAL VOICE WORKFLOW</span>
+        </div>
+        <h1 class="slide-title">Low-Latency Offline Trilingual Voice Hub (30_voice-input v2.0)</h1>
+        <p class="slide-subtitle">Built for cross-border ops and high-frequency engineering: ZH-TW filler pruning, ZH→EN natural English, and ZH→VN factory Vietnamese with DPAPI key protection</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-teal">ZH-TW LOCAL 266.1 MS</span><span class="pill pill-navy">7D AVG 998.8 MS</span><span class="pill pill">DPAPI ENCRYPTED</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-60-40">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Matrix 30_voice-input v2.0 Control Console (:18910)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">NVIDIA RTX 3080 (Vulkan1) // 4685/10240 MiB @ 37°C</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_02_voice_input.jpg" alt="Matrix 30_voice-input v2.0 Control Console (:18910)" data-zoomable="true" data-caption="Matrix 30_voice-input v2.0 Control Console (:18910)" style=""/>
+        
+      </div>
+    </div>
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:0.95;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>Windows System Tray Language &amp; VRAM Yield Menu</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Ctrl+Alt+L Cycle // 1-Click Release</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_02b_voice_tray.jpg" alt="Windows System Tray Language &amp; VRAM Yield Menu" data-zoomable="true" data-caption="Windows System Tray Language &amp; VRAM Yield Menu" style=""/>
+        
+      </div>
+    </div>
+            <div class="card" style="flex:1.05;">
+              <div class="card-title"><span>Production Highlights &amp; Cross-Border Impact</span><span class="card-label">PRODUCTION TELEMETRY</span></div>
+              <ul class="bullet-list"><li><strong>Spoken Pruning (266.1 ms)</strong>: Local Qwen3-ASR + lightweight polish strips verbal fillers and mid-sentence self-corrections cleanly; 7-day E2E avg stays at 998.8 ms.</li><li><strong>Instant Cross-Border Translation</strong>: Single hotkey toggles between ZH-TW dictation, natural business English, and Ho Chi Minh factory/ops Vietnamese.</li><li><strong>Safe Paste &amp; DPAPI Vault</strong>: Dual-Enter confirmation guards against accidental sends; all fallback API credentials are DPAPI-encrypted locally and masked in UI.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>TRILINGUAL VOICE INPUT HUB // PAGE 04 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="5">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">05 / 12</span>
+          <span class="category-tag">QUANTITATIVE INTELLIGENCE &amp; OFFICE AUTOMATION</span>
+        </div>
+        <h1 class="slide-title">Proprietary Quant Engine × 3-Layer Liquidity UI × XML Office Pipelines</h1>
+        <p class="slide-subtitle">Combining institutional options analytics, real-time Warsh 3-layer liquidity telemetry (Phi_liq), and style-preserving Excel/Word/PPTX batch automation</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">27 ANALYSTS + PHI_LIQ</span><span class="pill pill-teal">AST SYNTAX GUARD</span><span class="pill pill">XML STYLE PRESERVED</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-50-50" style="height:64%;">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>27-Analyst NVDA Quant Executive Verdict (08_finance)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Zero Gamma S* / Half-Kelly / Breeden-Litzenberger</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_03_finance_dashboard.jpg" alt="27-Analyst NVDA Quant Executive Verdict (08_finance)" data-zoomable="true" data-caption="27-Analyst NVDA Quant Executive Verdict (08_finance)" style=""/>
+        
+      </div>
+    </div>
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Matrix Quant Telemetry HUD — Liquidity Pipe Phi_liq</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">LIVE UI // Phi_liq 0.657 TIGHTENING (Macro/Credit/Depth)</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_03b_finance_liquidity_ui.jpg" alt="Matrix Quant Telemetry HUD — Liquidity Pipe Phi_liq" data-zoomable="true" data-caption="Matrix Quant Telemetry HUD — Liquidity Pipe Phi_liq" style=""/>
+        
+      </div>
+    </div>
+        </div>
+        <div class="grid-2 grid-45-55" style="height:36%;">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-amber"></span><span>Isolated Finance Sandbox &amp; AST Syntax Guard (20_wealth-ledger)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Synthetic Corporate FX // USD 1,000 → NT$ 32,450</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_04_wealth_ledger_demo.jpg" alt="Isolated Finance Sandbox &amp; AST Syntax Guard (20_wealth-ledger)" data-zoomable="true" data-caption="Isolated Finance Sandbox &amp; AST Syntax Guard (20_wealth-ledger)" style=""/>
+        
+      </div>
+    </div>
+          <div class="card card-tight" style="justify-content:center;">
+            <div class="card-title"><span>Quantitative Depth × Non-Destructive Office Automation</span><span class="card-label">ZERO-CORRUPTION PIPELINE</span></div>
+            <ul class="bullet-list"><li><strong>Institutional Math, Not Free Charts</strong>: Integrates Options Zero Gamma (<code class="inline-code">S*</code>), Breeden-Litzenberger implied PDFs, and macro/credit/micro liquidity layers for executive verdicts.</li><li><strong>XML Style-Preserving Office Pipelines</strong>: OpenPyXL &amp; XML node manipulation batches Excel, Word, and PPTX updates while preserving original corporate layouts and formulas cleanly.</li><li><strong>Zero-Idle FastAPI + AST Protection</strong>: Processes auto-reclaim 1.5s after closing the dashboard tab; SQL/expression AST checks eliminate arithmetic hallucination.</li></ul>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>QUANT TELEMETRY &amp; XML OFFICE PIPELINE // PAGE 05 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="6">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">06 / 12</span>
+          <span class="category-tag">SCHEDULING POC &amp; MANUFACTURING ERP TRACK RECORD</span>
+        </div>
+        <h1 class="slide-title">Shift Simulation &amp; Ops Reporting | Gap Dispatch to Cross-Plant Data</h1>
+        <p class="slide-subtitle">Left: 1,040-slot shift constraint simulation using seeded rules. Right: Proven 9-plant ERP/CRM/Equipment API integration &amp; SQL tuning.</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-amber">SIMULATION // 1,040 SLOTS</span><span class="pill pill-navy">SQL 45M → 18M (-60%)</span><span class="pill pill-teal">AWS/GCP -25%</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-56-44">
+          <div class="poc-shell" id="poc-scheduler-root">
+            <div class="poc-topbar">
+              <div>
+                <span class="pill pill-amber" style="font-size:9.5px; padding:2px 6px;">SIMULATION // ARCHITECTURE BLUEPRINT</span>
+                <div style="font-size:13px; font-weight:700; color:#FFFFFF; margin-top:4px;">Shift Simulation | Shift Gaps, L3 Certs &amp; Reporting Fields</div>
+              </div>
+              <div style="display:flex; gap:6px;" class="no-print">
+                <button type="button" class="poc-chip" id="shiftdesk-open-btn" style="background:#112C50; border-color:#3B82F6; color:#FFFFFF;">Open ShiftDesk ↗</button>
+                <button type="button" class="poc-chip" id="poc-toggle-schema" style="border-color:#60A5FA; color:#93C5FD;">View XML Excel / Star Schema</button>
+              </div>
+            </div>
+
+            <div class="poc-controls no-print">
+              <button type="button" class="poc-chip active" data-poc-site="all">All Sites (1,040)</button><button type="button" class="poc-chip" data-poc-site="siteA">Site-A Assy</button><button type="button" class="poc-chip" data-poc-site="siteB">Site-B Optical</button><button type="button" class="poc-chip" data-poc-site="siteC">Site-C Supply</button>
+              <span style="color:#475569;">|</span>
+              <button type="button" class="poc-chip active" data-poc-shift="ALL">All Shifts</button><button type="button" class="poc-chip" data-poc-shift="D1">Day D1</button><button type="button" class="poc-chip" data-poc-shift="S2">Swing S2</button><button type="button" class="poc-chip" data-poc-shift="N3">Night N3</button>
+            </div>
+
+            <div class="poc-controls no-print">
+              <span style="font-size:10px; color:#94A3B8; font-family:var(--font-mono);">HARD CONSTRAINTS:</span>
+              <button type="button" class="poc-chip active" data-poc-rule="rest11h">11h Rest Lock</button><button type="button" class="poc-chip active" data-poc-rule="ot12h">Weekly OT ≤12h</button><button type="button" class="poc-chip active" data-poc-rule="skillMat">L3 Skill Matrix</button>
+            </div>
+
+            <div class="poc-metrics">
+              <div class="poc-metric-box"><div class="poc-metric-num" id="poc-kpi-headcount">1,040 Slots</div><div class="poc-metric-lbl">Scheduled Headcount</div></div>
+              <div class="poc-metric-box"><div class="poc-metric-num" id="poc-kpi-coverage" style="color:#34D399;">99.2%</div><div class="poc-metric-lbl">Constraint Compliance</div></div>
+              <div class="poc-metric-box"><div class="poc-metric-num" id="poc-kpi-gaps" style="color:#FBBF24;">2 Alerts</div><div class="poc-metric-lbl">Cert Gap Warnings</div></div>
+              <div class="poc-metric-box"><div class="poc-metric-num" id="poc-kpi-solve" style="color:#93C5FD;">3 Shifts</div><div class="poc-metric-lbl">Shift Setup</div></div>
+            </div>
+
+            <div class="poc-bars" id="poc-bars-container"><div class="poc-bar-row"><span>Day D1 (07:30-16:00)</span><div class="poc-bar-track"><div class="poc-bar-fill" style="width:99.8%"></div></div><span style="font-family:var(--font-mono);text-align:right;color:#93C5FD;">439/440 (99.8%)</span></div><div class="poc-bar-row"><span>Swing S2 (15:30-24:00)</span><div class="poc-bar-track"><div class="poc-bar-fill" style="width:99.4%"></div></div><span style="font-family:var(--font-mono);text-align:right;color:#93C5FD;">358/360 (99.4%)</span></div><div class="poc-bar-row"><span>Night N3 (23:30-08:00)</span><div class="poc-bar-track"><div class="poc-bar-fill" style="width:97.9%"></div></div><span style="font-family:var(--font-mono);text-align:right;color:#93C5FD;">235/240 (97.9%)</span></div></div>
+
+            <div class="poc-strata-note" id="poc-strata-summary"><strong>[11h Rest Lock + Weekly OT ≤12h + Skill Matrix]</strong> Sample Diagnostic: Night N3 lacks 2 High-Voltage Calibration (L3) engineers due to 44h weekly cap protection. Recommends dispatching 2 Site-A standby floaters and exporting XML-formatted Excel rosters.</div>
+
+            <div class="print-only" style="margin-top:2px;">
+              <table class="poc-print-table">
+                <thead><tr><th>Plant / Site</th><th>Headcount</th><th>Coverage</th><th>Avg Weekly OT</th><th>Constraint &amp; Solver Status</th></tr></thead>
+                <tbody><tr><td>Site-A Precision Assy</td><td style="font-family:var(--font-mono);">420</td><td style="font-family:var(--font-mono);color:#34D399;">100.0%</td><td style="font-family:var(--font-mono);">5.1 h</td><td>2 cross-certified L3 floaters available for night cover</td></tr><tr><td>Site-B Optical Insp</td><td style="font-family:var(--font-mono);">360</td><td style="font-family:var(--font-mono);color:#FBBF24;">98.6%</td><td style="font-family:var(--font-mono);">7.8 h</td><td>Night N3 hit 11h rest lock; standby backfill staged</td></tr><tr><td>Site-C Supply Logistics</td><td style="font-family:var(--font-mono);">260</td><td style="font-family:var(--font-mono);color:#34D399;">98.8%</td><td style="font-family:var(--font-mono);">6.0 h</td><td>Dual forklift/hazmat certs balanced across D1 / S2</td></tr></tbody>
+              </table>
+            </div>
+
+            <div class="poc-schema-box" id="poc-schema-modal"><strong>XML-Preserving Excel + BI-Ready Star Schema Dual Output:</strong><br/>• Excel Export: OpenPyXL preserves conditional formatting, frozen panes &amp; cross-sheet SUMIFS<br/>• Star Schema: fact_shift_allocation (shift_id, emp_id, hours, compliance_flag) ⋈ dim_employee_skill ⋈ dim_plant_calendar (ready for enterprise Power BI refresh)</div>
+          </div>
+
+          <div class="col-stack">
+            <div class="svg-box" style="flex:1.18;"><svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="9-Factory Cross-Border ERP and SQL Optimization Topology">
+  <defs>
+    <marker id="erp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+  </defs>
+
+  <rect x="12" y="10" width="536" height="30" rx="3" fill="#0F172A"/>
+  <text x="280" y="29" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" font-weight="700" fill="#93C5FD">9 FACTORIES (CN/VN) · 1,300 STAFF // HETEROGENEOUS INTEGRATION &amp; SQL TUNING</text>
+
+  <rect x="16" y="54" width="152" height="58" rx="4" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <text x="92" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Digiwin ERP System</text>
+  <text x="92" y="92" text-anchor="middle" font-size="9.2" fill="#475569">BOM / Work Order / Inventory</text>
+  <text x="92" y="105" text-anchor="middle" font-size="8.8" fill="#64748B">Cross-Plant View Refactor</text>
+
+  <rect x="16" y="124" width="152" height="58" rx="4" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <text x="92" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">CRM Sales Orders</text>
+  <text x="92" y="162" text-anchor="middle" font-size="9.2" fill="#475569">Due Dates &amp; Priority Weights</text>
+  <text x="92" y="175" text-anchor="middle" font-size="8.8" fill="#64748B">Order-Driven Schedule Input</text>
+
+  <rect x="16" y="194" width="152" height="58" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="92" y="215" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F766E">Equipment REST APIs</text>
+  <text x="92" y="232" text-anchor="middle" font-size="9.2" fill="#475569">Live Machine Telemetry &amp; Hours</text>
+  <text x="92" y="245" text-anchor="middle" font-size="8.8" fill="#64748B">Replaces Paper Shop Logs</text>
+
+  <line x1="168" y1="83" x2="210" y2="145" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#erp-arr)"/>
+  <line x1="168" y1="153" x2="210" y2="153" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#erp-arr)"/>
+  <line x1="168" y1="223" x2="210" y2="162" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#erp-arr)"/>
+
+  <rect x="214" y="88" width="152" height="130" rx="5" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+  <text x="290" y="110" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">Python / SQL</text>
+  <text x="290" y="126" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1E3A8A">Capacity Hub</text>
+  <line x1="230" y1="136" x2="350" y2="136" stroke="#93C5FD" stroke-width="1"/>
+  <text x="290" y="154" text-anchor="middle" font-size="9.2" fill="#0F172A">• Composite Indexes &amp; Rollups</text>
+  <text x="290" y="170" text-anchor="middle" font-size="9.2" fill="#0F172A">• Bottleneck Detection</text>
+  <text x="290" y="186" text-anchor="middle" font-size="9.2" fill="#0F172A">• 34-Person Ops Team Rollout</text>
+  <text x="290" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#0F766E">Profitable in 6 Months</text>
+
+  <line x1="366" y1="130" x2="404" y2="108" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#erp-arr)"/>
+  <line x1="366" y1="176" x2="404" y2="198" stroke="#1E3A8A" stroke-width="1.3" marker-end="url(#erp-arr)"/>
+
+  <rect x="408" y="64" width="136" height="78" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="476" y="86" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">Capacity Web UI</text>
+  <text x="476" y="103" text-anchor="middle" font-size="9.2" fill="#475569">Dynamic Rush-Order Sim</text>
+  <text x="476" y="118" text-anchor="middle" font-size="9.2" fill="#475569">Real-Time Lead-Time ETA</text>
+  <text x="476" y="133" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E3A8A">Supports 1,300 Daily Staff</text>
+
+  <rect x="408" y="160" width="136" height="78" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="476" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F766E">Tableau + Auto Excel</text>
+  <text x="476" y="199" text-anchor="middle" font-size="9.2" fill="#475569">Zero-Touch Report Export</text>
+  <text x="476" y="214" text-anchor="middle" font-size="9.2" fill="#475569">Eliminates Manual Rollups</text>
+  <text x="476" y="229" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">Backbone for NTD 52M Rev</text>
+
+  <rect x="16" y="270" width="528" height="118" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="30" y="290" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0F172A">PRODUCTION BENCHMARKS // QUERY LATENCY &amp; CLOUD COST</text>
+
+  <text x="30" y="314" font-size="10.2" font-weight="600" fill="#475569">Cross-Plant SQL (Baseline)</text>
+  <rect x="200" y="303" width="250" height="14" rx="2" fill="#E2E8F0"/>
+  <text x="460" y="314" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#64748B">45 min</text>
+
+  <text x="30" y="338" font-size="10.2" font-weight="700" fill="#1E3A8A">Cross-Plant SQL (Tuned)</text>
+  <rect x="200" y="327" width="100" height="14" rx="2" fill="#1E3A8A"/>
+  <text x="310" y="338" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#1E3A8A">18 min (-60%)</text>
+
+  <text x="30" y="366" font-size="10.2" font-weight="700" fill="#0F766E">AWS / GCP Infra Cost</text>
+  <rect x="200" y="355" width="188" height="14" rx="2" fill="#0F766E"/>
+  <text x="396" y="366" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#0F766E">-25% @ 15,000 MAU</text>
+</svg></div>
+            <div class="card card-tight" style="flex:0.82;">
+              <div class="card-title"><span>Continuity From Cross-Plant ERP to Shift Dispatch</span><span class="card-label">PROVEN METHODOLOGY</span></div>
+              <ul class="bullet-list"><li><strong>Cross-Plant Integration Proven</strong>: Integrated Digiwin ERP, CRM, and equipment REST APIs across 9 plants (1,300 FTE), delivering a custom capacity Web UI &amp; Tableau automation with a 34-person team (profitable in 6 months, supporting NTD 52M revenue).</li><li><strong>Shift Reporting Design</strong>: Shift-detail Excel logs feed unified Star Schema models across date, plant, and shift so managers track open gaps and overtime trends cleanly in Power BI.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>SCHEDULING POC &amp; 9-FACTORY ERP INTEGRATION // PAGE 06 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="7">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">07 / 12</span>
+          <span class="category-tag">MODULAR CREATIVE WORKSTATION</span>
+        </div>
+        <h1 class="slide-title">Enterprise AI Visual Workstation (Matrix Studio) &amp; Structural Style Lock</h1>
+        <p class="slide-subtitle">Schema-driven YAML plugin architecture unifying 11 generation/upscaling workflows, paired with ComfyUI FLUX.2-klein architecture-locked re-lighting proof</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">11 YAML WORKFLOWS</span><span class="pill pill-teal">FLUX.2-KLEIN 4B</span><span class="pill pill">DUAL-GPU TELEMETRY</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-55-45">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-amber"></span><span>Matrix Creative Studio (:8190) — Image / Audio / Video Workstation</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">5070 4.4/12G @ 32°C // 3080 4.6/10G // PWR 13.5/300W</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_05_creative_studio.jpg" alt="Matrix Creative Studio (:8190) — Image / Audio / Video Workstation" data-zoomable="true" data-caption="Matrix Creative Studio (:8190) — Image / Audio / Video Workstation" style=""/>
+        
+      </div>
+    </div>
+          <div class="col-stack">
+            <div class="ui-frame" style="flex:1.18;">
+              <div class="ui-frame-bar">
+                <div class="ui-frame-title"><span class="status-dot"></span><span>FLUX.2-klein-4B Architecture-Locked Style Transfer (Drag Slider)</span></div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button type="button" class="micro-toggle-btn no-print" data-micro-toggle="p07">Play 6s Motion</button>
+                  <span class="ui-frame-tag">Sunset Concrete → Rainy Night</span>
+                </div>
+              </div>
+              <div class="ui-frame-img-wrap" style="padding:0;">
+                <div class="ba-container" id="ba-studio-slider">
+                  <div class="ba-layer"><img src="assets/ui_05b_studio_before.jpg" alt="Before"/></div>
+                  <div class="ba-layer ba-after-clip" id="ba-after-layer"><img src="assets/ui_05c_studio_after.jpg" alt="After"/></div>
+                  <span class="ba-badge-left">BEFORE // Sunset Original</span>
+                  <span class="ba-badge-right">AFTER // FLUX.2 Rainy Night</span>
+                  <div class="ba-divider" id="ba-divider"></div>
+                  <div class="ba-handle" id="ba-handle">↔</div>
+                  <input type="range" min="5" max="95" value="50" class="ba-range no-print" id="ba-range-input" aria-label="Before and After Comparison Slider"/>
+                </div>
+                <video id="micro-vid-p07" class="ui-micro-video no-print" muted loop playsinline preload="none" data-src="assets/showreel/micro_02_flux_wipe.mp4"></video>
+              </div>
+            </div>
+            <div class="card card-tight" style="flex:0.82;">
+              <div class="card-title"><span>Schema-Driven Extensibility &amp; Brand Consistency</span><span class="card-label">ZERO-CODE PLUGIN</span></div>
+              <ul class="bullet-list"><li><strong>100% Structure Preservation</strong>: Transitioning from sunset (<code class="inline-code">STUDIO 32</code>) to high-contrast rainy night lighting keeps facade geometry, window mullions, and lettering strictly locked.</li><li><strong>Declarative YAML Expansion</strong>: Registering a new model engine or brand template via YAML auto-renders UI controls and queues with zero frontend code edits.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>MATRIX CREATIVE STUDIO &amp; STYLE CONTROL // PAGE 07 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="8">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">08 / 12</span>
+          <span class="category-tag">PROGRAMMATIC CORPORATE VIDEO ENGINE</span>
+        </div>
+        <h1 class="slide-title">Corporate Event Video &amp; Programmatic Presentation Pipeline (Web-to-Video, -90%)</h1>
+        <p class="slide-subtitle">Compiles structured specs directly into deterministic GSAP timelines and zero-disk Playwright Direct Pipe streams, cutting video turnaround by 90%</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">GSAP SEEK(T)</span><span class="pill pill-teal">ZERO-DISK DIRECT PIPE</span><span class="pill pill-amber">TURNAROUND -90%</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="svg-box" style="height:185px; flex-shrink:0;"><svg viewBox="0 0 1340 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Web-to-Video Programmatic Pipeline">
+  <defs>
+    <marker id="wme-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E3A8A"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="18" width="220" height="128" rx="5" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.3"/>
+  <text x="24" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1E3A8A">STAGE 01 // SSOT SPEC</text>
+  <text x="24" y="64" font-size="13" font-weight="800" fill="#0F172A">Structured JSON / MD</text>
+  <text x="24" y="86" font-size="10.8" fill="#475569">• Storyboard &amp; verified KPIs</text>
+  <text x="24" y="104" font-size="10.8" fill="#475569">• Zero ungrounded copy edits</text>
+  <text x="24" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F766E">Deterministic Spec Input</text>
+
+  <line x1="230" y1="82" x2="268" y2="82" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wme-arr)"/>
+
+  <rect x="274" y="18" width="236" height="128" rx="5" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.3"/>
+  <text x="288" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1E3A8A">STAGE 02 // KINETIC TIMELINE</text>
+  <text x="288" y="64" font-size="13" font-weight="800" fill="#0F172A">GSAP Frame Stepping</text>
+  <text x="288" y="86" font-size="10.8" fill="#334155">• tl.seek(t) zero-jitter stepping</text>
+  <text x="288" y="104" font-size="10.8" fill="#334155">• Damping ratio &gt;= 0.85 physics</text>
+  <text x="288" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#1E3A8A">Frame-Accurate Lock</text>
+
+  <line x1="510" y1="82" x2="548" y2="82" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wme-arr)"/>
+
+  <rect x="554" y="18" width="246" height="128" rx="5" fill="#0F172A" stroke="#0F172A" stroke-width="1.3"/>
+  <text x="568" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#93C5FD">STAGE 03 // ZERO-DISK PIPE</text>
+  <text x="568" y="64" font-size="13" font-weight="800" fill="#FFFFFF">Playwright Direct Pipe</text>
+  <text x="568" y="86" font-size="10.8" fill="#CBD5E1">• CDP buffer direct to FFmpeg</text>
+  <text x="568" y="104" font-size="10.8" fill="#CBD5E1">• Zero temp PNGs on SSD (0 I/O)</text>
+  <text x="568" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#5EEAD4">1080p BT.709 H.264 Enc</text>
+
+  <line x1="800" y1="82" x2="838" y2="82" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wme-arr)"/>
+
+  <rect x="844" y="18" width="236" height="128" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="858" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0F766E">STAGE 04 // MEDIA &amp; TTS</text>
+  <text x="858" y="64" font-size="13" font-weight="800" fill="#0F172A">ComfyUI x 48kHz TTS</text>
+  <text x="858" y="86" font-size="10.8" fill="#334155">• Local gen &amp; upscale assets</text>
+  <text x="858" y="104" font-size="10.8" fill="#334155">• Silent visual or multilingual VO</text>
+  <text x="858" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#0F766E">Unified A/V Assembly</text>
+
+  <line x1="1080" y1="82" x2="1118" y2="82" stroke="#1E3A8A" stroke-width="1.6" marker-end="url(#wme-arr)"/>
+
+  <rect x="1124" y="18" width="206" height="128" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="1138" y="40" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1E3A8A">STAGE 05 // DELIVERY</text>
+  <text x="1138" y="64" font-size="13" font-weight="800" fill="#0F172A">Multi-Target Output</text>
+  <text x="1138" y="86" font-size="10.8" fill="#334155">• 1080p MP4 (+faststart)</text>
+  <text x="1138" y="104" font-size="10.8" fill="#334155">• Interactive HTML &amp; Slides</text>
+  <text x="1138" y="124" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#B45309">Turnaround: -90%</text>
+</svg></div>
+        <div class="grid-2 grid-60-40" style="flex:1;">
+          <div style="display:flex; gap:10px; min-height:0;"><div class="ui-frame" style="flex:1;">
+              <div class="ui-frame-bar">
+                <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>KF-01 // 00:05</span></div>
+                <span class="ui-frame-tag">1080P WME</span>
+              </div>
+              <div class="ui-frame-img-wrap"><img src="assets/kf_01.jpg" alt="Architecture Intro &amp; Metric Counters" data-zoomable="true" data-caption="KF-01 // 00:05 — Architecture Intro &amp; Metric Counters"/></div>
+              <div style="padding:6px 9px; background:#0F172A; border-top:1px solid rgba(255,255,255,0.08);">
+                <div style="font-size:10.5px; font-weight:700; color:#F8FAFC;">Architecture Intro &amp; Metric Counters</div>
+                <div style="font-size:9.5px; color:#94A3B8; line-height:1.3; margin-top:2px;">Deterministic 30fps GSAP stepping animates core operational metrics cleanly without screen-recording jitter.</div>
+              </div>
+            </div><div class="ui-frame" style="flex:1;">
+              <div class="ui-frame-bar">
+                <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>KF-02 // 00:24</span></div>
+                <span class="ui-frame-tag">1080P WME</span>
+              </div>
+              <div class="ui-frame-img-wrap"><img src="assets/kf_02.jpg" alt="Shift Constraints &amp; SQL -60% Charts" data-zoomable="true" data-caption="KF-02 // 00:24 — Shift Constraints &amp; SQL -60% Charts"/></div>
+              <div style="padding:6px 9px; background:#0F172A; border-top:1px solid rgba(255,255,255,0.08);">
+                <div style="font-size:10.5px; font-weight:700; color:#F8FAFC;">Shift Constraints &amp; SQL -60% Charts</div>
+                <div style="font-size:9.5px; color:#94A3B8; line-height:1.3; margin-top:2px;">Direct Pipe captures 1,040-slot shift coverage and 9-plant SQL latency benchmarks with zero temp files.</div>
+              </div>
+            </div><div class="ui-frame" style="flex:1;">
+              <div class="ui-frame-bar">
+                <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>KF-03 // 00:32</span></div>
+                <span class="ui-frame-tag">1080P WME</span>
+              </div>
+              <div class="ui-frame-img-wrap"><img src="assets/kf_03.jpg" alt="FLUX.2 Architecture-Locked Curtain Wipe" data-zoomable="true" data-caption="KF-03 // 00:32 — FLUX.2 Architecture-Locked Curtain Wipe"/></div>
+              <div style="padding:6px 9px; background:#0F172A; border-top:1px solid rgba(255,255,255,0.08);">
+                <div style="font-size:10.5px; font-weight:700; color:#F8FAFC;">FLUX.2 Architecture-Locked Curtain Wipe</div>
+                <div style="font-size:9.5px; color:#94A3B8; line-height:1.3; margin-top:2px;">Live split comparison demonstrates sunset-to-rainy-night structural fidelity and 3D privacy pipeline.</div>
+              </div>
+            </div></div>
+          <div class="col-stack">
+            <div class="card" style="flex:1; justify-content:space-between;">
+              <div>
+                <div class="card-title"><span>Manual Editing vs Programmatic Pipeline Benchmark</span><span class="card-label">-90% CYCLE TIME</span></div>
+                <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#475569; margin-bottom:2px;"><span>Manual Video Editing &amp; Frame Alignment</span><span style="font-family:var(--font-mono); font-weight:700;">~20.0 hrs</span></div>
+                    <div style="height:12px; background:#E2E8F0; border-radius:2px;"><div style="width:100%; height:100%; background:#94A3B8; border-radius:2px;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:10.5px; color:#1E3A8A; font-weight:700; margin-bottom:2px;"><span>02_video Programmatic Web-to-Video Line</span><span style="font-family:var(--font-mono); font-weight:800;">~1.8 hrs (-90%)</span></div>
+                    <div style="height:12px; background:#DBEAFE; border-radius:2px;"><div style="width:9%; height:100%; background:#1E3A8A; border-radius:2px;"></div></div>
+                  </div>
+                </div>
+                <ul class="bullet-list" style="margin-top:10px;"><li><strong>Zero-Disk CDP Streaming</strong>: Chromium canvas frames pipe directly into FFmpeg stdin to encode 1080p BT.709 MP4s, eliminating thousands of temp PNG writes and SSD wear.</li><li><strong>Single-Source Multi-Output</strong>: One structured script outputs interactive HTML decks, silent showreels, or 48kHz TTS narrated cuts (all 3 keyframes extracted live from the 50s master).</li></ul>
+              </div>
+              <div class="qr-card" style="padding:6px 10px;">
+                <div class="qr-svg-box" style="width:80px; height:80px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAACkklEQVR42u2cSY6DMBBFreYAPhJX50gcwJKbFDURxs4y/VigBPI20dd3TXbpH15TgYSEhISEhIT8IrLoNSyfqn7tU236eJyXF+NsvxqF/CmfXpDfRaqGRBbdpeJ60Wf2Nv0YDUG+aWgOuxEzai/5vMxo8ablZmoSq0JDkFcaEtGISmRVkwVtXdVGNAT5zIfEgsR9Vh+q3VYwNAT5KB4S0Sxf2xo6i7j0GfEQ5JWGIi+LoGh3Iy+DPNdQvmYLoqdQWFVbylUB/lvIt7VsWwtaddJWIVmg5HETGoLc+5BIxTN6rTZGWv9SUzeZ4UOQx3nZYPHzmnmZLWma5p8qMTXkSUwtfY3qwU71KGjW8mJufaAhyIO1TOQzezlaVrV+luWjIcjjGmN2n968bF0ssDa/Ih6CPI6prQitt6LRdc7Q9AU+BHnpQyGpyO0jdbMXaAjysNdhpaH9MqZJv/bQ8CHI89zeU7LROmc2NaRpPT4Eed7rcJNxz7H1rflEY3Rk0RDkVb8sZfS+qtUYJ0JDkHd5WZokOuimpTIk/y3kPi/LzfviLVhb0N5+h4YgD2LqEhm9D3tM1vAQM2Itg7zodVjm5ds3NjXG3lNgjQ9BHsbUET+3klsf1sZP1UY0BHkyC5vLQLX7jqBtvwwfgjyd/fDkzApCUTiyKZDB/AoNQZ7sDUpzjLa5I4IiVQ5zjJB3eVlMwKZCo/fy6dtD3tepLYX3CdjNxAf1Icgn+8s2WzpsHD+3ZfEhyJtzP5IpNY2MfH8ZGoJ8cu7Hdpyo1G3rAw1BPjo7Jm/uSMsdsx+Qz86OCZX4Xo8pDkhDQ5DPzv0oMTs9D/kINHJ7yD+d+2H1obTnjLUM8tkcI6eeQkJCQkJCQv4j8hdIcmz5VmmhqQAAAABJRU5ErkJggg==" alt="QR Code" style="width:100%;height:100%;display:block;image-rendering:pixelated;"/></div>
+                <div style="flex:1;">
+                  <div class="card-label">50S PURE-VISUAL SHOWREEL</div>
+                  <div style="font-size:11px; font-weight:700; color:#0F172A;"><a href="https://jcbluenose131.github.io/eric-liu-portfolio/en.html#showreel" target="_blank" rel="noopener noreferrer" style="color:#1E3A8A; text-decoration:none;">Scan QR or click to launch 50s Showreel player</a></div>
+                  <div style="font-family:var(--font-mono); font-size:9.5px; color:#475569;">1080p · 30fps · 0 Audio · faststart (4.95 MB)</div>
+                </div>
+                <button type="button" class="play-reel-btn no-print" data-open-showreel="true" style="padding:4px 9px; font-size:10px;">▶ Play 50s Reel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>WEB-TO-VIDEO CORPORATE PRODUCTION PIPELINE // PAGE 08 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="9">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">09 / 12</span>
+          <span class="category-tag">EDGE COMPUTER VISION &amp; ZERO-EGRESS PRIVACY</span>
+        </div>
+        <h1 class="slide-title">Edge Multimodal Vision &amp; Zero-Egress Privacy Engine (27_vision)</h1>
+        <p class="slide-subtitle">Designed for privacy-sensitive facilities: /dev/shm ring buffer achieves 0 NVMe wear, raw frames never exit RAM, and only anonymized 3D skeletons + JSON alerts emit</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">/DEV/SHM 217MB RING</span><span class="pill pill-teal">RAW FRAME NEVER EXITS</span><span class="pill pill-amber">YAML CUSTOM RULES</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-58-42">
+          
+    <div class="ui-frame" style="">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Matrix Edge Vision &amp; 3D Skeleton Console (27_vision — Privacy Masked)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="micro-toggle-btn no-print" data-micro-toggle="p09">Play 6s Motion</button>
+          <span class="ui-frame-tag">Edge-Zone-A/B/C // 10.10.0.x // 3D Vectors Only</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img id="micro-img-p09" src="assets/ui_06_vision_sanitized.jpg" alt="Matrix Edge Vision &amp; 3D Skeleton Console (27_vision — Privacy Masked)" data-zoomable="true" data-caption="Matrix Edge Vision &amp; 3D Skeleton Console (27_vision — Privacy Masked)" style=""/>
+        <video id="micro-vid-p09" class="ui-micro-video no-print" muted loop playsinline preload="none" data-src="assets/showreel/micro_03_vision_privacy.mp4"></video>
+      </div>
+    </div>
+          <div class="col-stack">
+            <div class="svg-box" style="flex:1.05;"><svg viewBox="0 0 510 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-Egress Edge Vision Privacy Firewall">
+  <defs>
+    <marker id="vis-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <rect x="12" y="20" width="138" height="72" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="81" y="42" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F172A">Site RTSP Streams</text>
+  <text x="81" y="60" text-anchor="middle" font-size="9.2" fill="#475569">VLAN Isolated (10.10.0.x)</text>
+  <text x="81" y="76" text-anchor="middle" font-size="8.8" fill="#64748B">Zero Cloud Egress</text>
+
+  <line x1="150" y1="56" x2="178" y2="56" stroke="#0F766E" stroke-width="1.4" marker-end="url(#vis-arr)"/>
+
+  <rect x="182" y="20" width="152" height="72" rx="4" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.2"/>
+  <text x="258" y="42" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E3A8A">/dev/shm Ring Buffer</text>
+  <text x="258" y="60" text-anchor="middle" font-size="9.2" fill="#334155">217 MB RAM-Only Cache</text>
+  <text x="258" y="76" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0F766E">0% NVMe SSD Wear</text>
+
+  <line x1="334" y1="56" x2="362" y2="56" stroke="#0F766E" stroke-width="1.4" marker-end="url(#vis-arr)"/>
+
+  <rect x="366" y="20" width="132" height="72" rx="4" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="432" y="42" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0F766E">YAML Rule Engine</text>
+  <text x="432" y="60" text-anchor="middle" font-size="9.2" fill="#334155">2-Stage Pose / Safety</text>
+  <text x="432" y="76" text-anchor="middle" font-size="8.8" fill="#0F766E">78°C Thermal Cutoff</text>
+
+  <rect x="12" y="114" width="486" height="58" rx="4" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="255" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="800" fill="#BE123C">ZERO-EGRESS PRIVACY GATE // STRICT FRAME DESTRUCTION</text>
+  <text x="255" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="#881337">Raw frames overwritten in RAM (never hit cloud/disk) — only anonymized 3D skeletons + JSON exit</text>
+
+  <line x1="255" y1="172" x2="255" y2="196" stroke="#0F766E" stroke-width="1.5" marker-end="url(#vis-arr)"/>
+  <rect x="36" y="200" width="438" height="56" rx="4" fill="#0F172A"/>
+  <text x="255" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5EEAD4">Compliant Egress Payload: 3D Skeleton Vectors + Sanitized Alert Codes</text>
+  <text x="255" y="241" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#CBD5E1">{"zone": "Edge-Zone-A", "rule": "ergonomic_posture_guard", "egress_raw_frame": false}</text>
+</svg></div>
+            <div class="card" style="flex:0.95; justify-content:space-between;">
+              <div>
+                <div class="card-title"><span>Pluggable Safety &amp; Ergonomic Behavior Rules (YAML)</span><span class="card-label">CUSTOMIZABLE RULES</span></div>
+                <div class="tab-pill-row no-print" style="margin:6px 0;" id="vis-rule-tabs"><button type="button" class="tab-pill active" data-vis-rule="rule_posture">Ergonomic Posture &amp; Safety</button><button type="button" class="tab-pill " data-vis-rule="rule_zone">Zone Intrusion &amp; Distance</button><button type="button" class="tab-pill " data-vis-rule="rule_fire">Fire &amp; Fluid Leak Detection</button></div>
+                <div id="vis-rule-detail" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:4px; padding:8px 10px; margin-top:4px;">
+                  <div id="vis-rule-title" style="font-size:11.5px; font-weight:700; color:#1E3A8A;">3D Skeleton Joint-Angle &amp; Lift Guard</div>
+                  <div id="vis-rule-body" style="font-size:11px; color:#334155; line-height:1.42; margin-top:3px;">Evaluates lifting posture and fall acceleration solely from anonymized 3D skeletal vectors; raw frames are overwritten in RAM immediately.</div>
+                </div>
+              </div>
+              <ul class="bullet-list" style="margin-top:4px;"><li><strong>Zero SSD Wear Protection</strong>: Multi-camera RTSP frames stay inside <code class="inline-code">/dev/shm</code> (217 MB), preventing 24/7 writes from degrading edge SSDs.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>EDGE VISION &amp; ZERO-EGRESS PRIVACY GATEWAY // PAGE 09 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="10">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">10 / 12</span>
+          <span class="category-tag">VERTICAL AI DECISION SYSTEMS</span>
+        </div>
+        <h1 class="slide-title">Vertical AI Apps: 6-Stage Legal Adversarial (05_legal) × Meeting ROI HUD (07_meetily)</h1>
+        <p class="slide-subtitle">Compressing complex regulatory review and executive negotiations into verifiable evidence chains and real-time capex payback verification</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">05_LEGAL // 6-STAGE</span><span class="pill pill-teal">07_MEETILY // REAL-TIME HUD</span><span class="pill pill">LOCAL ENCRYPTED VAULT</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-50-50">
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:1.25;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>LegalTech 6-Stage Courtroom Adversarial System (05_legal :8005)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Local Encrypted Vault // Dual Reasoning → Word/MD</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_07_legaltech.jpg" alt="LegalTech 6-Stage Courtroom Adversarial System (05_legal :8005)" data-zoomable="true" data-caption="LegalTech 6-Stage Courtroom Adversarial System (05_legal :8005)" style=""/>
+        
+      </div>
+    </div>
+            <div class="card card-tight" style="flex:0.35; justify-content:center;">
+              <ul class="bullet-list"><li><strong>Contract &amp; Compliance Pre-Review</strong>: Simulates 6-stage plaintiff/defense reasoning, checks statutory deadlines and risk clauses, and exports <code class="inline-code">.docx</code> / <code class="inline-code">.md</code> briefs locally.</li></ul>
+            </div>
+          </div>
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:1.25;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>Real-Time Meeting Tactical HUD (07_meetily :8007) — Capex ROI Card</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Dual ASR + Role Toggle (Executive / Interview / Negotiation)</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_08_meetily.jpg" alt="Real-Time Meeting Tactical HUD (07_meetily :8007) — Capex ROI Card" data-zoomable="true" data-caption="Real-Time Meeting Tactical HUD (07_meetily :8007) — Capex ROI Card" style=""/>
+        
+      </div>
+    </div>
+            <div class="card card-tight" style="flex:0.35; justify-content:center;">
+              <ul class="bullet-list"><li><strong>Millisecond Meeting ROI Guard</strong>: Live-parses capex claims (e.g., 4.5M NTD equipment 6-month payback = 750K/mo) on the fly to flag unrealistic commitments during executive calls.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>LEGALTECH ADVERSARIAL &amp; REAL-TIME MEETING HUD // PAGE 10 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="11">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">11 / 12</span>
+          <span class="category-tag">HARDWARE REVIVAL &amp; OFFLINE ASSET LOGISTICS</span>
+        </div>
+        <h1 class="slide-title">Open-Source Hardware Integration (r105-revive) × Offline Asset Vault (26_media)</h1>
+        <p class="slide-subtitle">Spanning legacy device protocol reverse-engineering, OpenGL ES 3.0 / 16-bit LUT image pipelines with CI gates, and offline capacity-guarded media logistics</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-teal">73/73 CI PASSED</span><span class="pill pill-navy">OPEN SOURCE v1.2.0</span><span class="pill pill">16-BIT LUT + OGLES 3.0</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-58-42">
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:1.15;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot "></span><span>R105-Revive Studio — 360° Spherical Panorama NLE (:18950)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">64-bit Android + Desktop NLE // OGLES 3.0 + 16-bit LUT</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_09_r105_revive.jpg" alt="R105-Revive Studio — 360° Spherical Panorama NLE (:18950)" data-zoomable="true" data-caption="R105-Revive Studio — 360° Spherical Panorama NLE (:18950)" style=""/>
+        
+      </div>
+    </div>
+            
+    <div class="ui-frame" style="flex:0.85;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-blue"></span><span>Public GitHub Repository Proof — jcbluenose131/r105-revive</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">Release v1.2.0 // Automated CI Green // MIT License</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_12_github_r105_ci.jpg" alt="Public GitHub Repository Proof — jcbluenose131/r105-revive" data-zoomable="true" data-caption="Public GitHub Repository Proof — jcbluenose131/r105-revive" style=""/>
+        
+      </div>
+    </div>
+          </div>
+          <div class="col-stack">
+            
+    <div class="ui-frame" style="flex:1.05;">
+      <div class="ui-frame-bar">
+        <div class="ui-frame-title"><span class="status-dot status-dot-amber"></span><span>Offline Portable Asset Sync UI (26_media)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          
+          <span class="ui-frame-tag">7 Items // 120.00 GB // Capacity Bar</span>
+        </div>
+      </div>
+      <div class="ui-frame-img-wrap">
+        <img src="assets/ui_10_portable_vault.jpg" alt="Offline Portable Asset Sync UI (26_media)" data-zoomable="true" data-caption="Offline Portable Asset Sync UI (26_media)" style=""/>
+        
+      </div>
+    </div>
+            <div class="card" style="flex:0.95;">
+              <div class="card-title"><span>Cross-Layer Engineering &amp; Open-Source Proof</span><span class="card-label">VERIFIABLE CODE</span></div>
+              <ul class="bullet-list"><li><strong>Full-Stack Device Revival (r105-revive)</strong>: Revived discontinued LG 360 CAM hardware with a 64-bit Android controller and desktop 360° darkroom NLE backed by 73 automated CI tests (<a href="https://github.com/jcbluenose131/r105-revive" target="_blank" rel="noopener noreferrer" style="color:#1E3A8A; font-weight:700;">github.com/jcbluenose131/r105-revive</a>).</li><li><strong>Air-Gapped Bulk Dispatch (26_media)</strong>: Provides a visual portable-drive sync console with batch selection, capacity guardrails, and zero local cache residue.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>R105-REVIVE OPEN SOURCE &amp; OFFLINE ASSET VAULT // PAGE 11 OF 12</span>
+    </footer>
+    </section>
+
+    <section class="slide" data-slide="12">
+      
+    <header class="slide-header">
+      <div>
+        <div class="eyebrow-row">
+          <span class="page-code">12 / 12</span>
+          <span class="category-tag">ENGINEERING GOVERNANCE &amp; LIVE DEMO MENU</span>
+        </div>
+        <h1 class="slide-title">Enterprise Security Governance × 60-Second Live Interview Demo Menu</h1>
+        <p class="slide-subtitle">Every showcased system ships with verifiable smoke receipts, DPAPI credential protection, and portable host migration checks ready for live 60-second demos</p>
+      </div>
+      <div class="header-badges"><span class="pill pill-navy">ZERO DRIFT CHECK</span><span class="pill pill-teal">3x 60S LIVE DEMOS</span><span class="pill pill">DR VERIFIED</span></div>
+    </header>
+      <div class="slide-body">
+        <div class="grid-2 grid-56-44" style="flex:1;">
+          <div class="quad-grid"><div class="card card-tight">
+              <div class="card-title"><span>Air-Gapped Local Security Boundary</span><span class="card-label">SEC-01</span></div>
+              <ul class="bullet-list"><li>Sensitive drawings, reports, and meeting logs infer and store locally on-premise to minimize cloud exposure.</li><li>Supports hard offline mode and VLAN isolation (10.10.0.x); core scheduling, voice, and vision run without internet.</li><li>Verification: Offline runs confirm 0 external calls across Strata / Voice / Vision with egress_raw_frame=false.</li></ul>
+            </div><div class="card card-tight">
+              <div class="card-title"><span>Windows DPAPI Credentials &amp; Sanitization</span><span class="card-label">SEC-02</span></div>
+              <ul class="bullet-list"><li>All hybrid API keys are sealed with Windows DPAPI encryption; UI layers expose only masked states (DPAPI-Encrypted).</li><li>Automated pre-delivery scripts scan HTML, PDFs, and logs for internal LAN IPs, test keys, and private strings.</li><li>Verification: Both private PDF and public web mirrors enforce PRIVACY_HITS == 0 prior to release.</li></ul>
+            </div><div class="card card-tight">
+              <div class="card-title"><span>Anti-Drift Ecosystem Sync Gate (0 FAIL)</span><span class="card-label">OPS-01</span></div>
+              <ul class="bullet-list"><li>Unified check_ecosystem_sync.py validates cross-platform symlinks, dependency drift, and module interface contracts.</li><li>Dual-track functional smoke tests emit timestamped JSON receipts; static syntax checks alone never mark completion.</li><li>Verification: Every architectural change writes a fresh 0-FAIL receipt and syncs the SQLite task ledger.</li></ul>
+            </div><div class="card card-tight">
+              <div class="card-title"><span>10-Zone WAL Hot Backup &amp; DR Drills</span><span class="card-label">OPS-02</span></div>
+              <ul class="bullet-list"><li>SQLite 19-table SSOT backs up via WAL hot snapshots packaged into dual-buffered .tar.zst archives.</li><li>Periodic restore drills and path relocation checks ensure rapid host recovery without hardcoded paths.</li><li>Verification: Cross-host portability gate bootstrap_matrix_host.py --check passes cleanly.</li></ul>
+            </div></div>
+          <div class="col-stack" style="gap:10px;">
+            <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
+              <div class="card-label" style="margin-bottom:-2px;">60-SECOND INTERVIEW LIVE DEMO MENU</div>
+              <div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
+              <div class="card-title"><span>Shift Scenario Simulation &amp; Excel Field Design</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
+              <p style="font-size:11.2px; line-height:1.45; color:#334155;">Toggle site constraints and shift gaps live, recalculate coverage in &lt;350 ms, and preview layout-preserving Excel + Star Schema exports.</p>
+            </div><div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
+              <div class="card-title"><span>Offline Trilingual Dictation × Dual-GPU VRAM Yielding</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
+              <p style="font-size:11.2px; line-height:1.45; color:#334155;">Demonstrate 266 ms ZH-TW pruning and ZH→EN/VN translation while Named Mutex clears GPU VRAM with zero OOM.</p>
+            </div><div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
+              <div class="card-title"><span>Web-to-Video Rendering × Edge 3D Skeleton Privacy</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
+              <p style="font-size:11.2px; line-height:1.45; color:#334155;">Compile structured specs via GSAP + Direct Pipe to 1080p MP4 alongside /dev/shm zero-disk 3D skeleton inference.</p>
+            </div>
+            </div>
+            <div class="card card-tight" style="background:#0F172A; color:#F8FAFC; border-color:#1E293B; padding:12px 14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div style="flex:1;">
+                  <div style="font-family:var(--font-mono); font-size:10px; color:#93C5FD; font-weight:700;">CONTACT &amp; VERIFIABLE REPOSITORIES</div>
+                  <div style="font-size:13px; font-weight:700; margin-top:3px;">Eric Liu (劉佳衢) — Direct Contact &amp; Online Companion</div>
+                  <div style="font-family:var(--font-mono); font-size:10.5px; color:#CBD5E1; margin-top:5px; line-height:1.5;">
+                    Email: <span id="contact-email">jiacyu@gmail.com</span>
+                    <button type="button" class="hud-btn no-print" id="copy-email-btn" style="padding:1px 7px; font-size:9.5px; margin-left:6px;">Copy Email</button><br/>
+                    Phone: <span>[Direct Phone Provided in Private CV PDF]</span><br/>
+                    Web: <a href="https://jcbluenose131.github.io/eric-liu-portfolio/en.html" target="_blank" rel="noopener noreferrer" style="color:#93C5FD;">https://jcbluenose131.github.io/eric-liu-portfolio/en.html</a><br/>
+                    GitHub: <a href="https://github.com/jcbluenose131/r105-revive" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;">https://github.com/jcbluenose131/r105-revive</a>
+                  </div>
+                </div>
+                <div class="qr-svg-box" style="width:88px; height:88px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAACE0lEQVR42u2cQVKFQAxEU/4DcCSuzpE4AFUImWQS/C7UndWPBQVoNs6rTKeT0c7fX5sRRBBBBBFEEEEEZZDF9bq/2PVtv273k617vI5r9aAP+8NF0P8ICiJ8pc/9NVE5bhheFypLPLXfgwgFInbLhd8zM2wWr46KZxCIUCTC13yJRJGAQIQuEVsu/JAVgQVEyOqItmG4xoytAx2hRsSsNcYO8Xaj1hAj4lGPBgcuJq5a45uSlb+ewq5xjB3Cy82wIjx5+Ot9gwhBIhYvM47YHGbV8VVvQITArjFgGK/H/NbzRigKiFDREV5hLG/OhOuIdC/JEWJEVK3RYLBMFG07gQgJhyrcqPHNV7/2CqutAyJk/IhvXIiz54jxRK0h5VmOzOCrn3Zl0xHrCRFSDtVbXVH1B0SI7hphRE2NGcVFKIpmU0GESq0xmlzlT5aVbXNwAiK0+hqZD85mYaZXNeaqIEKo+kz1kPKy1OZak3YQIaQss67IyduaipgjuRChoyyz4xljM+Vst34ofQ2lTteTjTmLnQb2iUMl2A0vszqVZchLq/EpiJCboQoi9ldrjqefTe9Tcc7y4V4GAtXuIkcIzmLbnJ2JBujEghkq1fMa89zno/HVZnAhQomIEpDdoXr8ACLEcsRzJr8d8UJZKp8Nz7HL1una2DU0z3RZMyCmH4FDJXymi//HQhBBBBFEEEEE/TDoEyzAID/dgAksAAAAAElFTkSuQmCC" alt="QR Code" style="width:100%;height:100%;display:block;image-rendering:pixelated;"/></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    <footer class="slide-footer">
+      <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
+      <span>SECURITY GOVERNANCE &amp; LIVE INTERVIEW DEMOS // PAGE 12 OF 12</span>
+    </footer>
+    </section>
+  </main>
+  
+  <div class="copy-toast no-print" id="copy-toast">Email copied to clipboard</div>
+  <aside class="drawer-panel no-print" id="drawer-panel">
+    <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#93C5FD; margin-bottom:4px;">SLIDE DIRECTORY // 12 PAGES</div>
+    <div id="drawer-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </aside>
+  <div class="lightbox-modal no-print" id="lightbox-modal">
+    <button type="button" class="lightbox-close" id="lightbox-close">Close (ESC)</button>
+    <img class="lightbox-img" id="lightbox-img" alt="Zoomed UI"/>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+  <div class="showreel-modal no-print" id="showreel-modal">
+    <div class="showreel-box">
+      <div class="showreel-box-head">
+        <span>MATRIX SYSTEMS // 50S PURE-VISUAL SHOWREEL (1080P · 30FPS · 0 AUDIO)</span>
+        <button type="button" class="hud-btn" id="showreel-close">Close (ESC)</button>
+      </div>
+      <video id="showreel-video" class="showreel-video" controls muted loop playsinline preload="none" data-src="assets/showreel/matrix_showreel_50s.mp4"></video>
+    </div>
+  </div>
+  <div class="showreel-modal no-print" id="shiftdesk-modal">
+    <div class="showreel-box" style="width:min(95vw, 1340px); height:88vh; display:flex; flex-direction:column;">
+      <div class="showreel-box-head">
+        <span>SHIFTDESK // 1,040-Slot Single-Day Dispatch &amp; Excel/BI Prototype</span>
+        <button type="button" class="hud-btn" id="shiftdesk-close">Close (ESC)</button>
+      </div>
+      <iframe id="shiftdesk-iframe" title="ShiftDesk" style="width:100%; flex:1; border:0; background:#EFF3F6;" data-src="shiftdesk_en.html"></iframe>
+    </div>
+  </div>
+  <nav class="hud-bar no-print" aria-label="Presentation Controls">
+    <button type="button" class="hud-btn" id="btn-prev">← Prev</button>
+    <span class="hud-counter" id="hud-counter">01 / 12</span>
+    <button type="button" class="hud-btn" id="btn-next">Next →</button>
+    <button type="button" class="hud-btn" id="btn-drawer">Index</button>
+    <button type="button" class="hud-btn" id="btn-grid">12-Page Grid</button>
+    <button type="button" class="hud-btn" id="btn-full">Fullscreen</button>
+    <a class="hud-btn" href="index.html" style="text-decoration:none;">繁中</a>
+  </nav>
+  <script>(function () {
+  const DATA = {
+    all: {
+      label: "All Sites (A / B / C)",
+      headcount: 1040,
+      coverageBase: 99.2,
+      gapsBase: 2,
+      overtimeAvg: "6.4 h",
+      solveMs: "340 ms",
+      shifts: [
+        { name: "Day D1 (07:30-16:00)", target: 440, filled: 439, pct: 99.8 },
+        { name: "Swing S2 (15:30-24:00)", target: 360, filled: 358, pct: 99.4 },
+        { name: "Night N3 (23:30-08:00)", target: 240, filled: 235, pct: 97.9 }
+      ],
+      summary: "Strata 125B MoE Diagnostics: Night N3 has 2 open High-Voltage Calibration (L3) cert slots due to weekly 44h OT cap protection. Recommends backfilling 2 cross-certified floaters from Site-A for 100% compliance."
+    },
+    siteA: {
+      label: "Site-A Precision Assy (420)",
+      headcount: 420,
+      coverageBase: 100.0,
+      gapsBase: 0,
+      overtimeAvg: "5.1 h",
+      solveMs: "145 ms",
+      shifts: [
+        { name: "Day D1 (07:30-16:00)", target: 190, filled: 190, pct: 100.0 },
+        { name: "Swing S2 (15:30-24:00)", target: 140, filled: 140, pct: 100.0 },
+        { name: "Night N3 (23:30-08:00)", target: 90, filled: 90, pct: 100.0 }
+      ],
+      summary: "Strata 125B MoE Diagnostics: Site-A is at 100.0% coverage with >=11h rest intervals across all teams; 2 cross-certified L3 engineers on Day D1 are flagged as reserve buffer."
+    },
+    siteB: {
+      label: "Site-B Optical Insp (360)",
+      headcount: 360,
+      coverageBase: 98.6,
+      gapsBase: 2,
+      overtimeAvg: "7.8 h",
+      solveMs: "188 ms",
+      shifts: [
+        { name: "Day D1 (07:30-16:00)", target: 140, filled: 140, pct: 100.0 },
+        { name: "Swing S2 (15:30-24:00)", target: 130, filled: 129, pct: 99.2 },
+        { name: "Night N3 (23:30-08:00)", target: 90, filled: 86, pct: 95.6 }
+      ],
+      summary: "Strata 125B MoE Diagnostics: 2 laser alignment engineers at Site-B N3 are locked by the 11h mandatory rest rule; solver stages eligible Site-A standby candidates and exports XML dispatch sheets."
+    },
+    siteC: {
+      label: "Site-C Supply Logistics (260)",
+      headcount: 260,
+      coverageBase: 98.8,
+      gapsBase: 0,
+      overtimeAvg: "6.0 h",
+      solveMs: "112 ms",
+      shifts: [
+        { name: "Day D1 (07:30-16:00)", target: 110, filled: 110, pct: 100.0 },
+        { name: "Swing S2 (15:30-24:00)", target: 90, filled: 89, pct: 98.9 },
+        { name: "Night N3 (23:30-08:00)", target: 60, filled: 58, pct: 96.7 }
+      ],
+      summary: "Strata 125B MoE Diagnostics: Cleanroom & cold-chain inbound peaks are concentrated on D1/S2; dual-certified forklift & hazmat operators remain evenly balanced across shifts."
+    }
+  };
+
+  let state = {
+    site: "all",
+    shift: "ALL",
+    rules: { rest11h: true, ot12h: true, skillMat: true }
+  };
+
+  function renderPoc() {
+    const root = document.getElementById("poc-scheduler-root");
+    if (!root) return;
+    const base = DATA[state.site] || DATA.all;
+
+    let penalty = 0;
+    if (!state.rules.rest11h) penalty -= 0.4;
+    if (!state.rules.ot12h) penalty -= 0.3;
+    if (!state.rules.skillMat) penalty -= 0.8;
+    const cov = Math.min(100, Math.max(94, (base.coverageBase - penalty))).toFixed(1);
+    const gaps = (!state.rules.skillMat ? 0 : base.gapsBase);
+
+    const kpiHc = document.getElementById("poc-kpi-headcount");
+    const kpiCov = document.getElementById("poc-kpi-coverage");
+    const kpiGap = document.getElementById("poc-kpi-gaps");
+    const kpiSolve = document.getElementById("poc-kpi-solve");
+    const barsEl = document.getElementById("poc-bars-container");
+    const noteEl = document.getElementById("poc-strata-summary");
+
+    if (kpiHc) kpiHc.textContent = base.headcount.toLocaleString() + " Slots";
+    if (kpiCov) kpiCov.textContent = cov + "%";
+    if (kpiGap) kpiGap.textContent = gaps + " Alerts";
+    if (kpiSolve) kpiSolve.textContent = base.solveMs;
+
+    if (barsEl) {
+      const visible = base.shifts.filter((s) => {
+        if (state.shift === "ALL") return true;
+        return s.name.indexOf(state.shift) !== -1;
+      });
+      barsEl.innerHTML = visible.map((s) => (
+        '<div class="poc-bar-row">' +
+          '<span>' + s.name + '</span>' +
+          '<div class="poc-bar-track"><div class="poc-bar-fill" style="width:' + s.pct + '%"></div></div>' +
+          '<span style="font-family:var(--font-mono);text-align:right;color:#93C5FD;">' + s.filled + '/' + s.target + ' (' + s.pct + '%)</span>' +
+        '</div>'
+      )).join("");
+    }
+
+    if (noteEl) {
+      const activeConstraints = [];
+      if (state.rules.rest11h) activeConstraints.push("11h Rest Lock");
+      if (state.rules.ot12h) activeConstraints.push("Weekly OT <=12h");
+      if (state.rules.skillMat) activeConstraints.push("Skill Matrix");
+      noteEl.innerHTML = "<strong>[" + (activeConstraints.join(" + ") || "Relaxed Mode") + "]</strong> " + base.summary;
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const root = document.getElementById("poc-scheduler-root");
+    if (!root) return;
+
+    root.querySelectorAll("[data-poc-site]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-poc-site]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.site = btn.getAttribute("data-poc-site");
+        renderPoc();
+      });
+    });
+
+    root.querySelectorAll("[data-poc-shift]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        root.querySelectorAll("[data-poc-shift]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.shift = btn.getAttribute("data-poc-shift");
+        renderPoc();
+      });
+    });
+
+    root.querySelectorAll("[data-poc-rule]").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const key = btn.getAttribute("data-poc-rule");
+        state.rules[key] = !state.rules[key];
+        btn.classList.toggle("active", state.rules[key]);
+        renderPoc();
+      });
+    });
+
+    const schemaBtn = document.getElementById("poc-toggle-schema");
+    const schemaBox = document.getElementById("poc-schema-modal");
+    if (schemaBtn && schemaBox) {
+      schemaBtn.addEventListener("click", function () {
+        const isOpen = schemaBox.classList.toggle("open");
+        schemaBtn.textContent = isOpen ? "Hide XML / Star Schema" : "View XML Excel / Star Schema";
+      });
+    }
+
+    renderPoc();
+  });
+})();
+</script>
+<script>
+(function () {
+  const UI = {"prev": "← Prev", "next": "Next →", "drawer": "Index", "grid": "12-Page Grid", "full": "Fullscreen", "drawer_title": "SLIDE DIRECTORY // 12 PAGES", "close_esc": "Close (ESC)", "copy_email": "Copy Email", "copy_toast": "Email copied to clipboard", "play_reel": "▶ Play 50s Showreel", "play_reel_short": "▶ Play 50s Reel", "play_micro": "Play 6s Motion", "back_static": "Static View", "open_shiftdesk": "Open ShiftDesk ↗", "shiftdesk_title": "SHIFTDESK // 1,040-Slot Single-Day Dispatch & Excel/BI Prototype", "showreel_head": "MATRIX SYSTEMS // 50S PURE-VISUAL SHOWREEL (1080P · 30FPS · 0 AUDIO)", "lang_switch_label": "繁中", "lang_switch_href": "index.html"};
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const counterEl = document.getElementById('hud-counter');
+  const stageEl = document.getElementById('deck-stage');
+  const drawerEl = document.getElementById('drawer-panel');
+  const drawerListEl = document.getElementById('drawer-list');
+  const lightboxEl = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCap = document.getElementById('lightbox-caption');
+
+  function fitStage() {
+    if (document.body.classList.contains('grid-view')) {
+      stageEl.style.transform = '';
+      return;
+    }
+    const padX = 28;
+    const padY = 68;
+    const sx = (window.innerWidth - padX) / 1440;
+    const sy = (window.innerHeight - padY) / 810;
+    const scale = Math.max(0.3, Math.min(sx, sy, 1.35));
+    stageEl.style.transform = 'scale(' + scale.toFixed(4) + ')';
+  }
+
+  function showSlide(idx) {
+    current = ((idx % total) + total) % total;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    if (counterEl) {
+      counterEl.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    }
+    if (drawerListEl) {
+      drawerListEl.querySelectorAll('.drawer-item').forEach((item, i) => {
+        item.classList.toggle('active', i === current);
+      });
+    }
+  }
+
+  const slidesMeta = [{"num": 1, "title": "Eric Liu — Cross-Plant Ops Digitalization & AI Automation"}, {"num": 2, "title": "Platform Topology: 4-Layer Air-Gapped Stack × SQLite 19-Table Control Loop"}, {"num": 3, "title": "Local Compute Base: Strata 125B MoE Gateway × Dual-GPU VRAM Arbiter"}, {"num": 4, "title": "Low-Latency Offline Trilingual Voice Hub (30_voice-input v2.0)"}, {"num": 5, "title": "Proprietary Quant Engine × 3-Layer Liquidity UI × XML Office Pipelines"}, {"num": 6, "title": "Shift Simulation & Ops Reporting | Gap Dispatch to Cross-Plant Data"}, {"num": 7, "title": "Enterprise AI Visual Workstation (Matrix Studio) & Structural Style Lock"}, {"num": 8, "title": "Corporate Event Video & Programmatic Presentation Pipeline (Web-to-Video, -90%)"}, {"num": 9, "title": "Edge Multimodal Vision & Zero-Egress Privacy Engine (27_vision)"}, {"num": 10, "title": "Vertical AI Apps: 6-Stage Legal Adversarial (05_legal) × Meeting ROI HUD (07_meetily)"}, {"num": 11, "title": "Open-Source Hardware Integration (r105-revive) × Offline Asset Vault (26_media)"}, {"num": 12, "title": "Enterprise Security Governance × 60-Second Live Interview Demo Menu"}];
+  if (drawerListEl) {
+    drawerListEl.innerHTML = slidesMeta.map((m, idx) =>
+      '<button type="button" class="drawer-item' + (idx === 0 ? ' active' : '') + '" data-jump="' + idx + '">' +
+        '<span class="drawer-num">' + String(m.num).padStart(2, '0') + '</span>' +
+        '<span>' + m.title + '</span>' +
+      '</button>'
+    ).join('');
+    drawerListEl.querySelectorAll('[data-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('grid-view');
+        showSlide(Number(btn.getAttribute('data-jump')));
+        fitStage();
+        drawerEl.classList.remove('open');
+      });
+    });
+  }
+
+  document.getElementById('btn-prev')?.addEventListener('click', () => showSlide(current - 1));
+  document.getElementById('btn-next')?.addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('btn-drawer')?.addEventListener('click', () => drawerEl?.classList.toggle('open'));
+  document.getElementById('btn-grid')?.addEventListener('click', () => {
+    document.body.classList.toggle('grid-view');
+    fitStage();
+  });
+  document.getElementById('btn-full')?.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  slides.forEach((s, i) => {
+    s.addEventListener('click', () => {
+      if (document.body.classList.contains('grid-view')) {
+        document.body.classList.remove('grid-view');
+        showSlide(i);
+        fitStage();
+      }
+    });
+  });
+
+  document.querySelectorAll('img[data-zoomable="true"]').forEach((img) => {
+    img.addEventListener('click', (ev) => {
+      if (document.body.classList.contains('grid-view')) return;
+      ev.stopPropagation();
+      if (lightboxImg && lightboxCap && lightboxEl) {
+        lightboxImg.src = img.src;
+        lightboxCap.textContent = img.getAttribute('data-caption') || img.alt || '';
+        lightboxEl.classList.add('open');
+      }
+    });
+  });
+
+  function closeLightbox() {
+    lightboxEl?.classList.remove('open');
+  }
+  document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+  lightboxEl?.addEventListener('click', (e) => {
+    if (e.target === lightboxEl) closeLightbox();
+  });
+
+  const reelModal = document.getElementById('showreel-modal');
+  const reelVideo = document.getElementById('showreel-video');
+  function openShowreel() {
+    if (!reelModal || !reelVideo) return;
+    if (!reelVideo.getAttribute('src') && reelVideo.dataset.src) {
+      reelVideo.setAttribute('src', reelVideo.dataset.src);
+    }
+    reelModal.classList.add('open');
+    reelVideo.currentTime = 0;
+    reelVideo.play?.().catch(() => {});
+  }
+  function closeShowreel() {
+    if (!reelModal) return;
+    reelModal.classList.remove('open');
+    reelVideo?.pause?.();
+  }
+  document.querySelectorAll('[data-open-showreel]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openShowreel();
+    });
+  });
+  document.getElementById('showreel-close')?.addEventListener('click', closeShowreel);
+  reelModal?.addEventListener('click', (e) => {
+    if (e.target === reelModal) closeShowreel();
+  });
+
+  // ShiftDesk interactive app modal
+  const sdModal = document.getElementById('shiftdesk-modal');
+  const sdOpen = document.getElementById('shiftdesk-open-btn');
+  const sdFrame = document.getElementById('shiftdesk-iframe');
+  function closeShiftDesk() {
+    sdModal?.classList.remove('open');
+  }
+  if (sdOpen && sdModal && sdFrame) {
+    sdOpen.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!sdFrame.getAttribute('src') && !sdFrame.getAttribute('srcdoc')) {
+        if (sdFrame.dataset.srcdocB64) {
+          const bin = atob(sdFrame.dataset.srcdocB64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          sdFrame.setAttribute('srcdoc', new TextDecoder('utf-8').decode(bytes));
+        } else if (sdFrame.dataset.src) {
+          sdFrame.setAttribute('src', sdFrame.dataset.src);
+        }
+      }
+      sdModal.classList.add('open');
+    });
+  }
+  document.getElementById('shiftdesk-close')?.addEventListener('click', closeShiftDesk);
+  sdModal?.addEventListener('click', (e) => {
+    if (e.target === sdModal) closeShiftDesk();
+  });
+
+  document.querySelectorAll('[data-micro-toggle]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-micro-toggle');
+      const vid = document.getElementById('micro-vid-' + id);
+      const staticEl = id === 'p07' ? document.getElementById('ba-studio-slider') : document.getElementById('micro-img-' + id);
+      if (!vid || !staticEl) return;
+      const isShowingVideo = btn.classList.toggle('active');
+      if (isShowingVideo) {
+        if (!vid.getAttribute('src') && vid.dataset.src) {
+          vid.setAttribute('src', vid.dataset.src);
+        }
+        staticEl.style.display = 'none';
+        vid.style.display = 'block';
+        vid.play?.().catch(() => {});
+        btn.textContent = UI.back_static;
+      } else {
+        vid.pause?.();
+        vid.style.display = 'none';
+        staticEl.style.display = '';
+        btn.textContent = UI.play_micro;
+      }
+    });
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      closeShowreel();
+      closeShiftDesk();
+      drawerEl?.classList.remove('open');
+      return;
+    }
+    if (lightboxEl?.classList.contains('open') || reelModal?.classList.contains('open') || sdModal?.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') showSlide(current + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') showSlide(current - 1);
+  });
+
+  const baRange = document.getElementById('ba-range-input');
+  const baAfter = document.getElementById('ba-after-layer');
+  const baDiv = document.getElementById('ba-divider');
+  const baHandle = document.getElementById('ba-handle');
+  if (baRange && baAfter && baDiv && baHandle) {
+    baRange.addEventListener('input', () => {
+      const v = Number(baRange.value);
+      baAfter.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      baDiv.style.left = v + '%';
+      baHandle.style.left = v + '%';
+    });
+  }
+
+  const rulesMap = {"rule_posture": {"id": "rule_posture", "label": "Ergonomic Posture & Safety", "title": "3D Skeleton Joint-Angle & Lift Guard", "detail": "Evaluates lifting posture and fall acceleration solely from anonymized 3D skeletal vectors; raw frames are overwritten in RAM immediately."}, "rule_zone": {"id": "rule_zone", "label": "Zone Intrusion & Distance", "title": "Edge-Zone Virtual Safety Geofencing", "detail": "YAML configs define machine safety perimeters on demand, emitting sanitized JSON zone alerts to site control upon unauthorized entry."}, "rule_fire": {"id": "rule_fire", "label": "Fire & Fluid Leak Detection", "title": "2-Stage On-Demand GPU Verification", "detail": "Low-power pre-checks wake local GPU for second-stage confirmation to avoid false alarms, guarded by a 78°C thermal cutoff."}};
+  const ruleTabs = document.getElementById('vis-rule-tabs');
+  const ruleTitle = document.getElementById('vis-rule-title');
+  const ruleBody = document.getElementById('vis-rule-body');
+  if (ruleTabs && ruleTitle && ruleBody) {
+    ruleTabs.querySelectorAll('[data-vis-rule]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ruleTabs.querySelectorAll('[data-vis-rule]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const r = rulesMap[btn.getAttribute('data-vis-rule')];
+        if (r) {
+          ruleTitle.textContent = r.title;
+          ruleBody.textContent = r.detail;
+        }
+      });
+    });
+  }
+
+  const copyBtn = document.getElementById('copy-email-btn');
+  const emailEl = document.getElementById('contact-email');
+  const toastEl = document.getElementById('copy-toast');
+  if (copyBtn && emailEl) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(emailEl.textContent || '').catch(() => {});
+      if (toastEl) {
+        toastEl.style.display = 'block';
+        setTimeout(() => { toastEl.style.display = 'none'; }, 1800);
+      }
+    });
+  }
+
+  window.addEventListener('resize', fitStage);
+  showSlide(0);
+  fitStage();
+  if (window.location.hash === '#showreel' || new URLSearchParams(window.location.search).get('showreel') === '1') {
+    openShowreel();
+  }
+})();
+</script>
+</body>
+</html>
