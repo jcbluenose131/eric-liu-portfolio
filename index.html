@@ -2120,7 +2120,7 @@ code.inline-code {
         <div class="ui-frame-title"><span class="status-dot "></span><span>即時戰情會議 HUD (07_meetily :8007) — 設備 ROI 實測卡</span></div>
         <div style="display:flex; align-items:center; gap:8px;">
           
-          <span class="ui-frame-tag">雙軌語音辨識 ＋ 視角切換 (高階管理 / 面試 / 談判)</span>
+          <span class="ui-frame-tag">雙軌語音辨識 ＋ 視角切換 (高階管理 / 技術評審 / 談判)</span>
         </div>
       </div>
       <div class="ui-frame-img-wrap">
@@ -2221,65 +2221,47 @@ code.inline-code {
       <div>
         <div class="eyebrow-row">
           <span class="page-code">12 / 12</span>
-          <span class="category-tag">ENGINEERING GOVERNANCE &amp; LIVE DEMO MENU</span>
+          <span class="category-tag">ENGINEERING GOVERNANCE &amp; CONTACT</span>
         </div>
-        <h1 class="slide-title">企業導入資安治理標準 × 60 秒現場實機演示菜單</h1>
-        <p class="slide-subtitle">所有展示系統皆具備可追溯驗證收據、DPAPI 憑證防護與跨機搬遷校驗能力，面試現場可隨時啟動實機操作</p>
+        <h1 class="slide-title">企業導入資安治理標準與專案聯絡入口</h1>
+        <p class="slide-subtitle">所有展示系統皆具備可追溯驗證收據、DPAPI 憑證防護與跨機搬遷校驗能力，並提供線上互動作品集與開源驗證入口</p>
       </div>
-      <div class="header-badges"><span class="pill pill-navy">ZERO DRIFT CHECK</span><span class="pill pill-teal">3x 60S LIVE DEMOS</span><span class="pill pill">DR VERIFIED</span></div>
+      <div class="header-badges"><span class="pill pill-navy">ZERO DRIFT CHECK</span><span class="pill pill-teal">PRIVACY AUDITED</span><span class="pill pill">DR VERIFIED</span></div>
     </header>
-      <div class="slide-body">
-        <div class="grid-2 grid-56-44" style="flex:1;">
-          <div class="quad-grid"><div class="card card-tight">
-              <div class="card-title"><span>Air-Gapped 離線安全邊界</span><span class="card-label">SEC-01</span></div>
-              <ul class="bullet-list"><li>敏感圖資、報表與會議紀錄可採本機推論與儲存，降低資料外傳風險。</li><li>支援強制離線開關與網段隔離 (10.10.0.x)，斷網狀態下核心排程、語音與視覺分析服務仍正常運作。</li><li>驗證標準：斷網實測 Strata / Voice / Vision 0 外部請求且日誌標記 egress_raw_frame=false。</li></ul>
-            </div><div class="card card-tight">
-              <div class="card-title"><span>Windows DPAPI 憑證加密與脫敏</span><span class="card-label">SEC-02</span></div>
-              <ul class="bullet-list"><li>混合雲金鑰全部使用 DPAPI 系統級本機加密封裝，UI 層與設定檔僅呈現遮罩狀態（DPAPI-Encrypted）。</li><li>自動化預檢腳本於交付與部署前全面掃描內網 IP、測試金鑰與個人敏感欄位，確保 0 洩漏。</li><li>驗證標準：靜態 PDF 與公開網頁雙軌通過高風險特徵正則稽核（PRIVACY_HITS == 0）。</li></ul>
-            </div><div class="card card-tight">
-              <div class="card-title"><span>反漂移生態檢核門禁 (0 FAIL)</span><span class="card-label">OPS-01</span></div>
-              <ul class="bullet-list"><li>統一入口 check_ecosystem_sync.py 自動驗證跨平台 symlink、依賴漂移與模組介面契約一致性。</li><li>雙軌功能冒煙測試搭配新鮮度收據 (receipt JSON)，禁止僅憑靜態語法檢查即宣告系統上線。</li><li>驗證標準：每次架構更新必產出當次 0 FAIL 功能檢核收據並同步寫入任務帳本。</li></ul>
-            </div><div class="card card-tight">
-              <div class="card-title"><span>10 分區 WAL 熱備與災難還原演習</span><span class="card-label">OPS-02</span></div>
-              <ul class="bullet-list"><li>SQLite 19 表採用 WAL 模式熱備份，將核心組態、知識庫與資料庫打包為雙緩衝 .tar.zst 校驗檔。</li><li>定期執行真實環境還原演習 (DR Drill) 與跨機路徑重定位，確保主機故障可快速重建環境。</li><li>驗證標準：跨機可攜檢查 bootstrap_matrix_host.py --check 綠燈通過，零硬編碼路徑。</li></ul>
+      <div class="slide-body" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="quad-grid" style="flex:1; gap:14px;"><div class="card card-tight" style="padding:16px 18px; justify-content:center;">
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;"><span>Air-Gapped 離線安全邊界</span><span class="card-label">SEC-01</span></div>
+              <ul class="bullet-list" style="font-size:11.8px; line-height:1.58;"><li>敏感圖資、報表與會議紀錄可採本機推論與儲存，降低資料外傳風險。</li><li>支援強制離線開關與網段隔離 (10.10.0.x)，斷網狀態下核心排程、語音與視覺分析服務仍正常運作。</li><li>驗證標準：斷網實測 Strata / Voice / Vision 0 外部請求且日誌標記 egress_raw_frame=false。</li></ul>
+            </div><div class="card card-tight" style="padding:16px 18px; justify-content:center;">
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;"><span>Windows DPAPI 憑證加密與脫敏</span><span class="card-label">SEC-02</span></div>
+              <ul class="bullet-list" style="font-size:11.8px; line-height:1.58;"><li>混合雲金鑰全部使用 DPAPI 系統級本機加密封裝，UI 層與設定檔僅呈現遮罩狀態（DPAPI-Encrypted）。</li><li>自動化預檢腳本於交付與部署前全面掃描內網 IP、測試金鑰與個人敏感欄位，確保 0 洩漏。</li><li>驗證標準：靜態 PDF 與公開網頁雙軌通過高風險特徵正則稽核（PRIVACY_HITS == 0）。</li></ul>
+            </div><div class="card card-tight" style="padding:16px 18px; justify-content:center;">
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;"><span>反漂移生態檢核門禁 (0 FAIL)</span><span class="card-label">OPS-01</span></div>
+              <ul class="bullet-list" style="font-size:11.8px; line-height:1.58;"><li>統一入口 check_ecosystem_sync.py 自動驗證跨平台 symlink、依賴漂移與模組介面契約一致性。</li><li>雙軌功能冒煙測試搭配新鮮度收據 (receipt JSON)，禁止僅憑靜態語法檢查即宣告系統上線。</li><li>驗證標準：每次架構更新必產出當次 0 FAIL 功能檢核收據並同步寫入任務帳本。</li></ul>
+            </div><div class="card card-tight" style="padding:16px 18px; justify-content:center;">
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;"><span>10 分區 WAL 熱備與災難還原演習</span><span class="card-label">OPS-02</span></div>
+              <ul class="bullet-list" style="font-size:11.8px; line-height:1.58;"><li>SQLite 19 表採用 WAL 模式熱備份，將核心組態、知識庫與資料庫打包為雙緩衝 .tar.zst 校驗檔。</li><li>定期執行真實環境還原演習 (DR Drill) 與跨機路徑重定位，確保主機故障可快速重建環境。</li><li>驗證標準：跨機可攜檢查 bootstrap_matrix_host.py --check 綠燈通過，零硬編碼路徑。</li></ul>
             </div></div>
-          <div class="col-stack" style="gap:10px;">
-            <div style="display:flex; flex-direction:column; gap:10px; flex:1;">
-              <div class="card-label" style="margin-bottom:-2px;">面試現場 60 秒即時演示菜單 (LIVE DEMO MENU)</div>
-              <div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
-              <div class="card-title"><span>排班情境模擬與 Excel 欄位設計</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
-              <p style="font-size:11.2px; line-height:1.45; color:#334155;">現場切換廠區約束條件與班別缺口，即時重算覆蓋率並生成保留儲存格樣式、欄寬與公式的決策 Excel 及 BI Star Schema。</p>
-            </div><div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
-              <div class="card-title"><span>離線三語即時語音轉寫 × Strata 雙卡顯存讓卡切換</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
-              <p style="font-size:11.2px; line-height:1.45; color:#334155;">實機展示 266 ms 級繁中去口吃與中轉英/越即時潤飾，同步觀察 Named Mutex 如何零 OOM 騰空 VRAM 給生成式視覺任務。</p>
-            </div><div class="card card-tight" style="border-left:3px solid #1E3A8A; padding:12px 14px; flex:1; justify-content:center;">
-              <div class="card-title"><span>Web-to-Video 程式化簡報渲染 × 邊緣 3D 骨架合規推理</span><span class="pill pill-navy" style="padding:1px 6px; font-size:9.5px;">60s</span></div>
-              <p style="font-size:11.2px; line-height:1.45; color:#334155;">展示 JSON/Markdown 驅動 GSAP + Playwright Direct Pipe 直接輸出 1080p 簡報影片，以及 /dev/shm 零落盤即時骨架追蹤。</p>
-            </div>
-            </div>
-            <div class="card card-tight" style="background:#0F172A; color:#F8FAFC; border-color:#1E293B; padding:12px 14px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="flex:1;">
-                  <div style="font-family:var(--font-mono); font-size:10px; color:#93C5FD; font-weight:700;">CONTACT &amp; VERIFIABLE REPOSITORIES</div>
-                  <div style="font-size:13px; font-weight:700; margin-top:3px;">劉佳衢 Eric Liu — 專案聯絡與線上附件入口</div>
-                  <div style="font-family:var(--font-mono); font-size:10.5px; color:#CBD5E1; margin-top:5px; line-height:1.5;">
-                    Email: <span id="contact-email">jiacyu@gmail.com</span>
-                    <button type="button" class="hud-btn no-print" id="copy-email-btn" style="padding:1px 7px; font-size:9.5px; margin-left:6px;">複製 Email</button><br/>
-                    Phone: <span>[面試聯絡電話見靜態履歷 PDF]</span><br/>
-                    Web: <a href="https://jcbluenose131.github.io/eric-liu-portfolio/" target="_blank" rel="noopener noreferrer" style="color:#93C5FD;">https://jcbluenose131.github.io/eric-liu-portfolio/</a><br/>
-                    GitHub: <a href="https://github.com/jcbluenose131/r105-revive" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;">https://github.com/jcbluenose131/r105-revive</a>
-                  </div>
-                </div>
-                <div class="qr-svg-box" style="width:88px; height:88px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAACD0lEQVR42u2cS07EQAxELXKAOVKuPkeaA0RqmvjTbmAB7FC9LCJIUhu6ZFf5g43fX08DBAgQIECAAAFKkMV1DDtfx3z8iGfzp2t+8soPzhv0Zn+4AP0PUDDiPukxyWA2KTBv8auT4WbJ+g5GKDCiDv5p9+lfFR4ibkQEgRFqjLhjRPBgrEABI3RjxGiBItIEMUJZR3iu+FCWkxaWYhUdIceI3Wt8veE1xBixrnnmVzy7LWjZjG5Z+etp6AhPE09b5sLch2aN4iJGCGWNT1UIVw+9QnXzBUZIKcvvCpcpL2++ECOUdMSWF0JFViniHOk/0BE6WWN4xaHLy6xiO1W8dAUjhGJEhoKrHOmRVHn0FzBCgRFlM5qK3L1G86EwQiJGpJFYSeRMPemOtHIKjFCJEX7mYTKX54w2B4wQ9RpZruzNjVQUuE9FrxG1ql1COBlehrJU6nQdzXOmjqgC9noLI4R6nzkYUxrTSxGjqpfMR0h1uvZeljuMKGAzHyHqPqMoUfHAtr6GNzdghI77LK+xuhk1bFlUgRFCvc/eyIihKXcYu7aAEXIzVLav7BQZYnoCRsjNWa7b6cIhAwXuU3Sn68ys0Yar2swEjNDb6Xr0KnZPHdQsVXe6tk0uf5EJgxihvOW37XQZU3W6O122xui2TpdRjxDd6aoBGrPeIWeGSrQewf9jAQQIECBAgAD9FPQOVJcM6Zma9G0AAAAASUVORK5CYII=" alt="QR Code" style="width:100%;height:100%;display:block;image-rendering:pixelated;"/></div>
+        <div class="card card-tight" style="background:#0F172A; color:#F8FAFC; border-color:#1E293B; padding:16px 22px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
+            <div style="flex:1;">
+              <div style="font-family:var(--font-mono); font-size:10.5px; color:#93C5FD; font-weight:700; letter-spacing:0.6px;">CONTACT &amp; VERIFIABLE REPOSITORIES</div>
+              <div style="font-size:15.5px; font-weight:700; margin-top:4px; color:#FFFFFF;">劉佳衢 Eric Liu — 專案聯絡與線上附件入口</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; font-family:var(--font-mono); font-size:11.2px; color:#CBD5E1; margin-top:8px; line-height:1.55;">
+                <div>Email: <span id="contact-email">jiacyu@gmail.com</span> <button type="button" class="hud-btn no-print" id="copy-email-btn" style="padding:1px 8px; font-size:9.5px; margin-left:6px;">複製 Email</button></div>
+                <div>Web: <a href="https://jcbluenose131.github.io/eric-liu-portfolio/" target="_blank" rel="noopener noreferrer" style="color:#93C5FD;">https://jcbluenose131.github.io/eric-liu-portfolio/</a></div>
+                <div>Phone: <span>[聯絡電話見靜態履歷 PDF]</span></div>
+                <div>GitHub: <a href="https://github.com/jcbluenose131/r105-revive" target="_blank" rel="noopener noreferrer" style="color:#5EEAD4;">https://github.com/jcbluenose131/r105-revive</a></div>
               </div>
             </div>
+            <div class="qr-svg-box" style="width:88px; height:88px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAACD0lEQVR42u2cS07EQAxELXKAOVKuPkeaA0RqmvjTbmAB7FC9LCJIUhu6ZFf5g43fX08DBAgQIECAAAFKkMV1DDtfx3z8iGfzp2t+8soPzhv0Zn+4AP0PUDDiPukxyWA2KTBv8auT4WbJ+g5GKDCiDv5p9+lfFR4ibkQEgRFqjLhjRPBgrEABI3RjxGiBItIEMUJZR3iu+FCWkxaWYhUdIceI3Wt8veE1xBixrnnmVzy7LWjZjG5Z+etp6AhPE09b5sLch2aN4iJGCGWNT1UIVw+9QnXzBUZIKcvvCpcpL2++ECOUdMSWF0JFViniHOk/0BE6WWN4xaHLy6xiO1W8dAUjhGJEhoKrHOmRVHn0FzBCgRFlM5qK3L1G86EwQiJGpJFYSeRMPemOtHIKjFCJEX7mYTKX54w2B4wQ9RpZruzNjVQUuE9FrxG1ql1COBlehrJU6nQdzXOmjqgC9noLI4R6nzkYUxrTSxGjqpfMR0h1uvZeljuMKGAzHyHqPqMoUfHAtr6GNzdghI77LK+xuhk1bFlUgRFCvc/eyIihKXcYu7aAEXIzVLav7BQZYnoCRsjNWa7b6cIhAwXuU3Sn68ys0Yar2swEjNDb6Xr0KnZPHdQsVXe6tk0uf5EJgxihvOW37XQZU3W6O122xui2TpdRjxDd6aoBGrPeIWeGSrQewf9jAQQIECBAgAD9FPQOVJcM6Zma9G0AAAAASUVORK5CYII=" alt="QR Code" style="width:100%;height:100%;display:block;image-rendering:pixelated;"/></div>
           </div>
         </div>
       </div>
       
     <footer class="slide-footer">
       <span>MATRIX SYSTEMS // ON-PREMISE AI INFRASTRUCTURE &amp; ENTERPRISE AUTOMATION</span>
-      <span>SECURITY GOVERNANCE &amp; LIVE INTERVIEW DEMOS // PAGE 12 OF 12</span>
+      <span>SECURITY GOVERNANCE &amp; PROJECT CONTACT // PAGE 12 OF 12</span>
     </footer>
     </section>
   </main>
@@ -2520,7 +2502,7 @@ code.inline-code {
     }
   }
 
-  const slidesMeta = [{"num": 1, "title": "劉佳衢 Eric Liu — 跨廠營運數位化與 AI 自動化"}, {"num": 2, "title": "全景系統架構：四層離線自治平台 × SQLite 19 表治理閉環"}, {"num": 3, "title": "本地算力底座：Strata 125B MoE 閘道 × 雙 GPU 顯存仲裁"}, {"num": 4, "title": "離線低延遲三語語音中樞（30_voice-input v2.0）"}, {"num": 5, "title": "專有量化分析 × 三層流動性即時戰情 × XML 原格式自動管線"}, {"num": 6, "title": "排班與營運報表｜從班別缺口到跨廠資料整合"}, {"num": 7, "title": "企業級 AI 視覺工作站（Matrix Studio）與風格重構實證"}, {"num": 8, "title": "企業活動 AI 影片與程式化視覺簡報產線（Web-to-Video, -90%）"}, {"num": 9, "title": "邊緣多模態視覺與零出境隱私合規引擎（27_vision）"}, {"num": 10, "title": "垂直領域 AI 實戰：六階法律對抗系統 × 即時會議戰情 HUD"}, {"num": 11, "title": "軟硬體整合開源實證 (r105-revive) × 離線隨身資產中樞"}, {"num": 12, "title": "企業導入資安治理標準 × 60 秒現場實機演示菜單"}];
+  const slidesMeta = [{"num": 1, "title": "劉佳衢 Eric Liu — 跨廠營運數位化與 AI 自動化"}, {"num": 2, "title": "全景系統架構：四層離線自治平台 × SQLite 19 表治理閉環"}, {"num": 3, "title": "本地算力底座：Strata 125B MoE 閘道 × 雙 GPU 顯存仲裁"}, {"num": 4, "title": "離線低延遲三語語音中樞（30_voice-input v2.0）"}, {"num": 5, "title": "專有量化分析 × 三層流動性即時戰情 × XML 原格式自動管線"}, {"num": 6, "title": "排班與營運報表｜從班別缺口到跨廠資料整合"}, {"num": 7, "title": "企業級 AI 視覺工作站（Matrix Studio）與風格重構實證"}, {"num": 8, "title": "企業活動 AI 影片與程式化視覺簡報產線（Web-to-Video, -90%）"}, {"num": 9, "title": "邊緣多模態視覺與零出境隱私合規引擎（27_vision）"}, {"num": 10, "title": "垂直領域 AI 實戰：六階法律對抗系統 × 即時會議戰情 HUD"}, {"num": 11, "title": "軟硬體整合開源實證 (r105-revive) × 離線隨身資產中樞"}, {"num": 12, "title": "企業導入資安治理標準與專案聯絡入口"}];
   if (drawerListEl) {
     drawerListEl.innerHTML = slidesMeta.map((m, idx) =>
       '<button type="button" class="drawer-item' + (idx === 0 ? ' active' : '') + '" data-jump="' + idx + '">' +
